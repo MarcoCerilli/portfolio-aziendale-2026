@@ -76,7 +76,7 @@ const FloatingContact = () => {
       } else if (lower.includes("e-commerce") || lower.includes("shop") || lower.includes("negozio")) {
         botReply = "Realizziamo e-commerce ad altissime prestazioni con carrello veloce, sincronizzazione magazzino e checkout diretto Stripe senza canoni di agenzia mensili. Quali prodotti vorresti vendere?";
       } else if (lower.includes("recapito") || lower.includes("numero") || lower.includes("email") || lower.includes("contattato")) {
-        botReply = "Perfetto! Lascia qui sotto il tuo numero di telefono o la tua email e ti ricontatterò entro poche ore con tutte le informazioni.";
+        botReply = "Per inviare subito la tua richiesta, usa uno dei pulsanti diretti qui sotto (WhatsApp o Email): il messaggio verrà precompilato e recapitato direttamente.";
       }
 
       setMessages((prev) => [
@@ -89,8 +89,12 @@ const FloatingContact = () => {
         },
       ]);
       setIsTyping(false);
-    }, 700);
+    }, 450);
   };
+
+  const lastUserText = [...messages].reverse().find((m) => m.sender === "user")?.text || "Ciao Marco, vorrei informazioni per un progetto web.";
+  const whatsappUrl = `https://wa.me/393804291043?text=${encodeURIComponent(lastUserText)}`;
+  const mailtoUrl = `mailto:cerillimarco15@gmail.com?subject=${encodeURIComponent("Richiesta dal sito marcocerilli.it")}&body=${encodeURIComponent(lastUserText)}`;
 
   const handleSubmit = (e: React.SyntheticEvent) => {
     e.preventDefault();
@@ -171,6 +175,24 @@ const FloatingContact = () => {
               )}
 
               <div ref={messagesEndRef} />
+            </div>
+
+            {/* Azioni di invio reale WhatsApp / Email */}
+            <div className="px-3 py-2 bg-emerald-50 border-t border-emerald-200 flex items-center gap-2">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 text-center py-1.5 px-2.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-[11px] font-bold transition-colors"
+              >
+                Invia su WhatsApp
+              </a>
+              <a
+                href={mailtoUrl}
+                className="flex-1 text-center py-1.5 px-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-[11px] font-bold transition-colors"
+              >
+                Invia Email
+              </a>
             </div>
 
             {/* Pulsanti Rapidi di Scelta — Grid 2 Colonne Pulita e Spaziosa */}
