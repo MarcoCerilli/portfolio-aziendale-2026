@@ -22,19 +22,19 @@ const itemVariants: Variants = {
 
 const Hero = () => {
   return (
-    <section className="relative flex min-h-[92dvh] sm:min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-zinc-950 pt-36 pb-20 sm:pt-40 md:pt-44 md:pb-28 lg:pt-36">
-      {/* 1. FULL ABSTRACT TECH BACKGROUND (Senza foto personali) */}
+    <section className="relative flex min-h-[92dvh] sm:min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-slate-950 pt-36 pb-20 sm:pt-40 md:pt-44 md:pb-28 lg:pt-36">
+      {/* 1. FULL ABSTRACT TECH BACKGROUND (Midnight Slate) */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none">
         <img
           src="/images/hero-bg.jpg"
           alt=""
-          className="h-full w-full object-cover object-center opacity-70 scale-105 transition-opacity duration-700"
+          className="h-full w-full object-cover object-center opacity-55 scale-105 transition-opacity duration-700"
           loading="eager"
         />
-        {/* Sfumature morbide per far risaltare lo sfondo garantendo la massima leggibilità */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/30 to-[#09090b]/70" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#09090b]/80 via-transparent to-[#09090b]/80" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,#09090b_90%)]" />
+        {/* Sfumature Midnight Slate + Indigo */}
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/45 to-slate-950/80" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-indigo-950/20 to-slate-950/85" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,#020617_90%)]" />
       </div>
 
       <motion.div
@@ -49,17 +49,17 @@ const Hero = () => {
             variants={itemVariants}
             className="mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/90 px-3.5 py-1.5 text-xs font-bold tracking-wider text-zinc-300 uppercase shadow-sm backdrop-blur-md"
           >
-            <span className="flex h-2 w-2 animate-pulse rounded-full bg-white" />
-            Sviluppo Web &amp; Soluzioni Digitali su Misura
+            <span className="flex h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+            Terracina &amp; Provincia di Latina • Operativo da Remoto in tutta Italia
           </motion.div>
 
           <motion.h1
             variants={itemVariants}
             className="mb-6 text-4xl leading-[1.12] font-black tracking-tight text-white sm:text-5xl lg:text-6xl"
           >
-            Sviluppo Web su Misura &amp; <br className="hidden sm:block" />
+            Siti Web, E-Commerce e Prenotazioni Dirette{" "}
             <span className="bg-gradient-to-b from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent">
-              Architetture Digitali ad Alte Prestazioni.
+              che Portano Nuovi Clienti.
             </span>
           </motion.h1>
 
@@ -67,9 +67,10 @@ const Hero = () => {
             variants={itemVariants}
             className="mb-8 max-w-2xl text-base leading-relaxed font-normal text-zinc-400 sm:text-lg"
           >
-            Realizzo siti aziendali, e-commerce e piattaforme web con codice
-            moderno (Astro, Next.js, React). Velocità istantanea, zero
-            intermediari e massima conversione per la tua attività.
+            Progetto siti aziendali, negozi online e booking diretti pensati per
+            farti trovare su Google a Terracina, in provincia di Latina e in
+            tutta Italia. Apertura istantanea da smartphone, zero canoni di
+            agenzia e rapporto diretto 1:1.
           </motion.p>
 
           <motion.div
@@ -78,21 +79,21 @@ const Hero = () => {
           >
             <button
               type="button"
-              aria-label="Richiedi Consulenza"
+              aria-label="Richiedi Consulenza Gratuita"
               onClick={(e) => {
                 e.preventDefault();
                 window.dispatchEvent(new Event("open-chat"));
               }}
-              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-8 py-4 text-xs font-black tracking-widest text-black uppercase shadow-xl shadow-white/10 transition-all hover:scale-[1.02] hover:bg-zinc-200 sm:w-auto"
+              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-indigo-600 px-8 py-4 text-xs font-black tracking-widest text-white uppercase shadow-xl shadow-indigo-600/25 transition-all hover:scale-[1.02] hover:bg-indigo-500 sm:w-auto"
             >
-              Richiedi Consulenza
-              <ArrowRightIcon className="h-4 w-4 text-black" />
+              Richiedi Consulenza Gratuita
+              <ArrowRightIcon className="h-4 w-4 text-white" />
             </button>
             <a
               href="#progetti"
               className="flex w-full items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900/90 px-8 py-4 text-xs font-bold tracking-widest text-white uppercase transition-all hover:scale-[1.02] hover:bg-zinc-800 sm:w-auto"
             >
-              Esplora i Lavori
+              Guarda i Progetti
             </a>
           </motion.div>
 
@@ -106,15 +107,15 @@ const Hero = () => {
                 &lt; 0.8s
               </div>
               <div className="text-[10px] font-medium text-zinc-500 sm:text-xs">
-                Caricamento Istantaneo
+                Apertura Istantanea Mobile
               </div>
             </div>
             <div className="text-center lg:text-left">
               <div className="text-xl font-black text-white sm:text-2xl">
-                100/100
+                0%
               </div>
               <div className="text-[10px] font-medium text-zinc-500 sm:text-xs">
-                Core Web Vitals
+                Commissioni su Prenotazioni
               </div>
             </div>
             <div className="text-center lg:text-left">
@@ -122,7 +123,7 @@ const Hero = () => {
                 1:1
               </div>
               <div className="text-[10px] font-medium text-zinc-500 sm:text-xs">
-                Supporto Diretto
+                In Zona o da Remoto
               </div>
             </div>
           </motion.div>
@@ -135,13 +136,13 @@ const Hero = () => {
         >
           <div className="relative w-full">
             {/* Halo di sfondo discreto */}
-            <div className="pointer-events-none absolute -inset-1.5 rounded-[32px] bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-indigo-500/10 opacity-70 blur-xl" />
+            <div className="pointer-events-none absolute -inset-1.5 rounded-[32px] bg-gradient-to-r from-indigo-500/20 via-violet-500/15 to-cyan-500/10 opacity-75 blur-xl" />
 
             {/* Main Deliverables Card */}
-            <div className="relative z-10 rounded-3xl border border-zinc-800 bg-zinc-950/90 p-6 shadow-2xl shadow-black backdrop-blur-xl sm:p-8">
+            <div className="relative z-10 rounded-3xl border border-slate-800 bg-slate-900/90 p-6 shadow-2xl shadow-slate-950 backdrop-blur-xl sm:p-8">
               {/* Header Scheda */}
-              <div className="mb-5 flex items-center justify-between gap-3 border-b border-zinc-800 pb-4">
-                <div className="inline-flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-xs font-bold tracking-wider text-zinc-200 uppercase">
+              <div className="mb-5 flex items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                <div className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-950 px-3 py-1 text-xs font-bold tracking-wider text-slate-200 uppercase">
                   <span className="h-2 w-2 rounded-full bg-emerald-400" />
                   Sviluppo Web &amp; E-Commerce B2B
                 </div>
@@ -166,10 +167,10 @@ const Hero = () => {
                   </div>
                   <div>
                     <h3 className="text-xs font-bold leading-tight text-white sm:text-sm">
-                      Proprietà Totale al 100% (Codice &amp; Dati)
+                      100% Tuo, Senza Canoni Obbligatori
                     </h3>
                     <p className="mt-0.5 text-[11px] leading-relaxed text-zinc-400 sm:text-xs">
-                      Nessun canone obbligatorio o vincolo. Il sito e i dati restano tuoi per sempre.
+                      Nessun vincolo di agenzia: sito, dominio e contatti dei clienti restano tuoi per sempre.
                     </p>
                   </div>
                 </div>
@@ -180,10 +181,10 @@ const Hero = () => {
                   </div>
                   <div>
                     <h3 className="text-xs font-bold leading-tight text-white sm:text-sm">
-                      Velocità (&lt; 0.8s) &amp; SEO Google
+                      Visibilità su Google &amp; Velocità Mobile
                     </h3>
                     <p className="mt-0.5 text-[11px] leading-relaxed text-zinc-400 sm:text-xs">
-                      Caricamento istantaneo su mobile per non perdere clienti e posizionarti su Google.
+                      Struttura SEO pulita e apertura istantanea da smartphone per farti scegliere prima dei concorrenti.
                     </p>
                   </div>
                 </div>
@@ -194,10 +195,10 @@ const Hero = () => {
                   </div>
                   <div>
                     <h3 className="text-xs font-bold leading-tight text-white sm:text-sm">
-                      Pannello di Gestione Semplice &amp; Autonomo
+                      Gestione Autonoma in 2 Minuti
                     </h3>
                     <p className="mt-0.5 text-[11px] leading-relaxed text-zinc-400 sm:text-xs">
-                      Aggiorni prezzi, prodotti, foto e testi in autonomia dal tuo computer o smartphone.
+                      Aggiorni prezzi, prodotti, foto, menù e testi da solo dal tuo telefono o computer.
                     </p>
                   </div>
                 </div>
@@ -208,10 +209,10 @@ const Hero = () => {
                   </div>
                   <div>
                     <h3 className="text-xs font-bold leading-tight text-white sm:text-sm">
-                      Pagamenti Diretti &amp; Moduli di Contatto
+                      Pagamenti &amp; Prenotazioni Dirette
                     </h3>
                     <p className="mt-0.5 text-[11px] leading-relaxed text-zinc-400 sm:text-xs">
-                      Stripe, carte di credito, WhatsApp e richieste preventivo collegate al tuo conto.
+                      Incassi diretti su Stripe, WhatsApp e prenotazioni sul tuo sito senza commissioni del 15–20%.
                     </p>
                   </div>
                 </div>
@@ -223,7 +224,7 @@ const Hero = () => {
                   e.preventDefault();
                   window.dispatchEvent(new Event("open-chat"));
                 }}
-                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-4 py-3.5 text-xs font-black tracking-widest text-black uppercase shadow-xl transition-all hover:bg-zinc-200"
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3.5 text-xs font-black tracking-widest text-white uppercase shadow-xl shadow-indigo-600/25 transition-all hover:bg-indigo-500"
               >
                 Richiedi Preventivo Gratuito per la Tua Attività
                 <span className="text-sm">&rarr;</span>

@@ -1,616 +1,398 @@
-import { projectsList } from "@/data/projects";
-import { useState } from "react";
+import { useState, type ComponentType } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import {
+  GlobeAltIcon,
+  ShoppingBagIcon,
+  CalendarDaysIcon,
+  CheckIcon,
+  ArrowTopRightOnSquareIcon,
+  ArrowRightIcon,
+} from "@heroicons/react/24/outline";
+import { projectsList } from "@/data/projects";
 
-const packageList = [
-  {
-    name: "Sito Vetrina Corporate",
-    description: "Presenza online autorevole, ultra-veloce e responsive.",
-    features: ["Next.js / Astro Speed", "100/100 Core Web Vitals", "WhatsApp & Contatto Diretto", "Hosting Cloud Incluso"],
-    color: "from-slate-900 to-indigo-950",
-    popular: false,
-  },
-  {
-    name: "Piattaforma Business Pro",
-    description: "Sito aziendale multi-pagina con CMS e motore di conversione.",
-    features: ["Architettura Custom", "CMS Autonomo & Intuitivo", "SEO Tecnico Avanzato", "Design Titanium Studio"],
-    color: "from-indigo-900 to-slate-900",
-    popular: true,
-  },
-];
+type TabId = "web" | "ecommerce" | "booking";
 
-type EcommerceTier = {
+interface SolutionPlan {
   id: string;
   name: string;
   tagline: string;
-  gradientClass: string;
-  popular?: boolean;
-  isCustom?: boolean;
-  icon: string;
-  pros: string[];
-  cons: string[];
   idealFor: string;
-  techStack: string[];
-  coreStack?: { label: string; color: string }[];
-};
-
-const ecommercePlans: EcommerceTier[] = [
-  {
-    id: "woocommerce",
-    name: "WooCommerce",
-    tagline: "WordPress + WooCommerce",
-    gradientClass: "from-slate-900 to-slate-950",
-    icon: "🔧",
-    pros: [
-      "100% personalizzabile",
-      "Nessuna commissione piattaforma",
-      "Plugin ecosystem enorme",
-      "SEO avanzato con Yoast",
-    ],
-    cons: [
-      "Richiede manutenzione costante",
-      "Sicurezza da gestire manualmente",
-      "Più lento di default",
-    ],
-    idealFor: "Chi vuole controllo totale e budget flessibile",
-    techStack: ["WordPress", "WooCommerce", "PHP", "MySQL"],
-  },
-  {
-    id: "shopify",
-    name: "Shopify",
-    tagline: "La piattaforma SaaS #1 al mondo",
-    gradientClass: "from-slate-900 via-slate-900 to-indigo-950",
-    popular: true,
-    icon: "🛍️",
-    pros: [
-      "Setup ultra-rapido",
-      "Hosting incluso + CDN globale",
-      "App store con 8.000+ integrazioni",
-      "Checkout ottimizzato nativamente",
-    ],
-    cons: [
-      "Fee mensili obbligatorie",
-      "Personalizzazione limitata al tema",
-      "Lock-in alla piattaforma",
-    ],
-    idealFor: "Chi vuole vendere subito senza pensieri tecnici",
-    techStack: ["Shopify", "Liquid", "Shopify Payments"],
-  },
-  {
-    id: "shopify-headless",
-    name: "Shopify Headless",
-    tagline: "Backend Shopify + Frontend Next.js",
-    gradientClass: "from-slate-900 to-slate-950",
-    icon: "⚡",
-    pros: [
-      "Performance (Core Web Vitals 100)",
-      "UI totalmente custom",
-      "Shopify come headless CMS",
-      "Multi-channel (web, app, IoT)",
-    ],
-    cons: [
-      "Costo sviluppo più alto",
-      "Richiede developer per modifiche",
-      "Doppio abbonamento (Shopify + hosting)",
-    ],
-    idealFor: "Brand premium che vogliono esperienze uniche",
-    techStack: ["Next.js", "Shopify API", "GraphQL", "Vercel"],
-  },
-  {
-    id: "custom",
-    name: "Full Custom Enterprise",
-    tagline: "Infrastruttura Next.js · TypeScript · Vercel",
-    gradientClass: "from-slate-900 to-black",
-    isCustom: true,
-    icon: "🚀",
-    pros: [
-      "Zero compromessi e zero commissioni",
-      "Architettura Next.js App Router + TypeScript",
-      "Deploy su Vercel Edge Network globale",
-      "Integrazione con ERP/CRM/WMS/PIM",
-      "Scalabilità illimitata e performance garantita",
-    ],
-    cons: [
-      "Budget e tempi definiti in fase di analisi",
-      "Richiede briefing tecnico dettagliato",
-    ],
-    idealFor: "Aziende con processi complessi o volumi enterprise",
-    techStack: ["Next.js 15", "TypeScript", "Tailwind CSS", "Vercel", "PostgreSQL", "Stripe API"],
-  },
-];
-
-// ─── BOOKING PLANS ──────────────────────────────────────────────────────────
-
-type BookingFeature = string;
-
-type BookingPlan = {
-  id: string;
-  name: string;
-  tagline: string;
-  gradientClass: string;
+  features: string[];
   popular?: boolean;
-  icon: string;
-  features: BookingFeature[];
-  idealFor: string;
-  techStack: string[];
-  demoUrl?: string;
-  demoLabel?: string;
-};
-
-const bookingPlans: BookingPlan[] = [
-  {
-    id: "booking-restaurant",
-    name: "Ristorante & Table Booking",
-    tagline: "Prenotazioni tavoli & Menù Digitale",
-    gradientClass: "from-slate-900 to-slate-950",
-    icon: "🍽️",
-    demoUrl: projectsList.find((project) => project.title === "Aura Osteria Contemporanea")?.link,
-    demoLabel: "Vedi Demo Aura Osteria",
-    features: [
-      "Prenotazione tavoli 24/7 con fasce e turni",
-      "Menù digitale allergeni & abbinamento vini",
-      "Conferma automatica istantanea WhatsApp & Email",
-      "Gestione capienza sala e lista d'attesa",
-      "Zero commissioni e zero costi a coperto",
-      "QR Code tavolo ad alta risoluzione",
-    ],
-    idealFor: "Ristoranti, bistrot, pizzerie ed enoteche con prenotazione tavoli",
-    techStack: ["Next.js", "Resend Email", "WhatsApp Webhook", "QR Engine"],
-  },
-  {
-    id: "booking-rental",
-    name: "Smart Rental & Case Vacanza",
-    tagline: "Per B&B, Appartamenti e Ville",
-    gradientClass: "from-slate-900 via-slate-900 to-indigo-950",
-    popular: true,
-    icon: "🏡",
-    features: [
-      "Booking Engine proprietario integrato",
-      "Sincronizzazione iCal (Airbnb, Booking.com, VRBO)",
-      "Zero overbooking con calendario unificato",
-      "Incasso diretto della caparra con Stripe",
-      "Calcolo automatico pulizie e tassa di soggiorno",
-      "Zero commissioni del 15-20% trattenute dalle OTA",
-    ],
-    idealFor: "Proprietari di case vacanza, affitti brevi e B&B che vogliono prenotazioni dirette",
-    techStack: ["Next.js", "iCal Sync", "Stripe Checkout", "Neon/Supabase"],
-  },
-  {
-    id: "booking-resort",
-    name: "Boutique Resort & Multi-Room",
-    tagline: "Per hotel e strutture ricettive 4-10 camere",
-    gradientClass: "from-slate-900 to-slate-950",
-    icon: "🏨",
-    demoUrl: projectsList.find((project) => project.title === "Villa Seraphina Resort & SPA")?.link,
-    demoLabel: "Vedi Demo Villa Seraphina",
-    features: [
-      "Selezione tipologia suite/camere con galleria HD",
-      "Preventivatore dinamico date, notti e ospiti",
-      "Vendita extra (SPA, esperienze, degustazioni)",
-      "Pannello proprietario per bloccare date e tariffe",
-      "Email transazionali e voucher di benvenuto",
-      "Integrazione pagamenti sicuri Stripe",
-    ],
-    idealFor: "Boutique hotel, resort e agriturismi con camere e SPA",
-    techStack: ["Next.js", "PostgreSQL", "Stripe Elements", "Resend"],
-  },
-  {
-    id: "booking-enterprise",
-    name: "Enterprise & Connessione PMS",
-    tagline: "Integrazione con gestionali esistenti",
-    gradientClass: "from-slate-900 to-black",
-    icon: "⚙️",
-    features: [
-      "Frontend ultra-veloce (100/100 Core Web Vitals)",
-      "Integrazione con PMS esistente (Octorate, Zak, ecc.)",
-      "Supporto multilingua completo (IT, EN, DE, FR)",
-      "Ottimizzazione tasso di conversione disintermediata",
-      "Tracciamento conversioni e Pixel GA4 / Meta",
-      "Assistenza prioritaria e SLA garantito",
-    ],
-    idealFor: "Hotel con gestionale attivo, catene e strutture ricettive enterprise",
-    techStack: ["Next.js", "PMS APIs / Embed", "i18n", "PostgreSQL"],
-  },
-];
-
-const getTechBadgeClass = (tech: string) => {
-  const t = tech.toLowerCase();
-  if (t.includes("astro")) return "bg-orange-950/50 text-orange-400 border-orange-800/60";
-  if (t.includes("react")) return "bg-cyan-950/50 text-cyan-400 border-cyan-800/60";
-  if (t.includes("next")) return "bg-zinc-800 text-zinc-200 border-zinc-700";
-  if (t.includes("tailwind") || t.includes("css")) return "bg-teal-950/50 text-teal-400 border-teal-800/60";
-  if (t.includes("type") || t.includes("ts") || t.includes("docker")) return "bg-blue-950/50 text-blue-400 border-blue-800/60";
-  if (t.includes("php")) return "bg-indigo-950/50 text-indigo-300 border-indigo-800/60";
-  if (t.includes("stripe") || t.includes("framer")) return "bg-purple-950/50 text-purple-400 border-purple-800/60";
-  if (t.includes("supabase") || t.includes("neon") || t.includes("postgres") || t.includes("node") || t.includes("db")) return "bg-emerald-950/50 text-emerald-400 border-emerald-800/60";
-  if (t.includes("shopify")) return "bg-lime-950/50 text-lime-400 border-lime-800/60";
-  if (t.includes("word") || t.includes("wp") || t.includes("woo")) return "bg-sky-950/50 text-sky-400 border-sky-800/60";
-  return "bg-zinc-900 text-zinc-300 border-zinc-800";
-};
-
-// Componente riusabile per le card e-commerce
-function EcommerceCard({ plan, index }: { plan: EcommerceTier; index: number }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.06 }}
-      className={`relative flex flex-col rounded-3xl border overflow-hidden transition-all duration-300 ${
-        plan.popular
-          ? "border-zinc-700 bg-zinc-950/90 shadow-2xl shadow-black/80"
-          : "border-zinc-800/80 bg-zinc-950/80 shadow-xl shadow-black/60"
-      }`}
-    >
-      {/* Header */}
-      <div className="bg-zinc-900/90 p-6 relative overflow-hidden border-b border-zinc-800/80">
-        {plan.popular && (
-          <div className="absolute top-3.5 right-3.5 px-2.5 py-0.5 bg-white text-black rounded-full shadow-md">
-            <span className="text-[9px] font-black uppercase tracking-widest">Più Scelto</span>
-          </div>
-        )}
-        <div className="relative z-10">
-          <span className="text-2xl mb-1.5 block">{plan.icon}</span>
-          <h3 className="text-lg font-black text-white uppercase tracking-tight leading-tight">
-            {plan.name}
-          </h3>
-          <p className="text-zinc-400 text-xs font-normal mt-0.5">{plan.tagline}</p>
-        </div>
-      </div>
-
-      {/* Body */}
-      <div className="p-6 flex flex-col flex-grow bg-zinc-950/80">
-        {/* Ideal for */}
-        <div className="mb-3.5 p-2.5 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
-          <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-wider block mb-0.5">
-            Ideale per
-          </span>
-          <p className="text-zinc-300 text-xs font-medium leading-snug">
-            {plan.idealFor}
-          </p>
-        </div>
-
-        {/* Pros */}
-        <div className="mb-3.5">
-          <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-wider block mb-1.5">
-            Punti di forza
-          </span>
-          <ul className="space-y-1">
-            {plan.pros.slice(0, 3).map((pro) => (
-              <li key={pro} className="flex items-start gap-1.5 text-zinc-300 text-xs font-normal">
-                <span className="w-1.5 h-1.5 rounded-full bg-white mt-1.5 shrink-0" />
-                {pro}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Tech stack */}
-        <div className="mt-auto pt-3 border-t border-zinc-800/80">
-          <div className="flex flex-wrap gap-1">
-            {plan.techStack.map((tech) => (
-              <span
-                key={tech}
-                className={`px-2 py-0.5 rounded-md text-[9px] font-medium uppercase tracking-wider border ${getTechBadgeClass(tech)}`}
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* CTA */}
-        <motion.button
-          onClick={(e) => {
-            e.preventDefault();
-            window.dispatchEvent(new Event("open-chat"));
-          }}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.97 }}
-          className="relative overflow-hidden group w-full py-3 mt-4 rounded-xl font-black uppercase tracking-widest text-[10px] text-black text-center bg-white hover:bg-zinc-200 shadow-xl shadow-white/10 transition-all cursor-pointer"
-        >
-          <span className="relative z-10">Richiedi Informazioni</span>
-        </motion.button>
-      </div>
-    </motion.div>
-  );
+  ctaLabel: string;
+  previewUrl?: string;
+  previewLabel?: string;
 }
 
-// ─── BOOKING CARD ────────────────────────────────────────────────────────────
+interface TabConfig {
+  id: TabId;
+  label: string;
+  icon: ComponentType<{ className?: string }>;
+  summary: string;
+  detailHref: string;
+  detailLabel: string;
+  plans: SolutionPlan[];
+}
 
-function BookingCard({ plan, index }: { plan: BookingPlan; index: number }) {
+const auraDemoUrl = projectsList.find((p) => p.title === "Aura Osteria Contemporanea")?.link;
+const seraphinaDemoUrl = projectsList.find((p) => p.title === "Villa Seraphina Resort & SPA")?.link;
+
+const tabs: TabConfig[] = [
+  {
+    id: "web",
+    label: "Siti Web & Portali",
+    icon: GlobeAltIcon,
+    summary:
+      "Siti veloci sotto gli 0,8 secondi, pronti per posizionarsi su Google e generare contatti qualificati senza canoni mensili.",
+    detailHref: "/siti-web-terracina-latina",
+    detailLabel: "Scopri i servizi locali Terracina & Provincia di Latina",
+    plans: [
+      {
+        id: "web-landing",
+        name: "Landing Page & Lead Gen",
+        tagline: "Acquisizione contatti rapida e mirata",
+        idealFor: "Studi professionali, consulenti, artigiani e campagne locali ad alta conversione.",
+        features: [
+          "Struttura persuasiva orientata a chiamate e WhatsApp",
+          "Modulo contatti smart o qualificazione richieste",
+          "Apertura istantanea da smartphone (< 0,8s)",
+          "SEO locale configurata su città e servizi",
+        ],
+        ctaLabel: "Richiedi Info Landing",
+      },
+      {
+        id: "web-corporate",
+        name: "Sito Aziendale Pro",
+        tagline: "Presenza completa multi-pagina & SEO Google",
+        popular: true,
+        idealFor: "PMI, imprese e attività che vogliono primeggiare su Google nella propria zona e online.",
+        features: [
+          "Architettura su misura senza template pesanti",
+          "Pannello semplice per aggiornare testi, foto e servizi",
+          "Dati strutturati Google & Search Console inclusi",
+          "100% proprietà di codice e dominio senza vincoli",
+        ],
+        ctaLabel: "Parliamo del Progetto",
+      },
+      {
+        id: "web-portal",
+        name: "Portali & CRM su Misura",
+        tagline: "Sito pubblico + gestionale interno dedicato",
+        idealFor: "Agenzie immobiliari, studi strutturati e aziende con cataloghi, aree riservate o workflow.",
+        features: [
+          "Ricerca avanzata annunci, filtri e schede dinamiche",
+          "CRM integrato per lead, clienti e trattative",
+          "Area riservata sicura per team o clienti",
+          "Automazioni email, PDF e notifiche operative",
+        ],
+        ctaLabel: "Progettiamo il Sistema",
+        previewUrl: "https://www.tornesiimmobiliare.it",
+        previewLabel: "Vedi Caso Tornesi Immobiliare",
+      },
+    ],
+  },
+  {
+    id: "ecommerce",
+    label: "E-Commerce",
+    icon: ShoppingBagIcon,
+    summary:
+      "Negozi online B2C e B2B pensati per convertire da mobile, facili da gestire e collegati direttamente ai tuoi incassi.",
+    detailHref: "/realizzazione-ecommerce",
+    detailLabel: "Approfondisci le soluzioni E-Commerce",
+    plans: [
+      {
+        id: "eco-woo",
+        name: "WooCommerce",
+        tagline: "WordPress + Controllo totale senza fee",
+        idealFor: "Chi vuole zero commissioni di piattaforma, catalogo flessibile e blog SEO integrato.",
+        features: [
+          "Nessuna percentuale extra trattenuta sulle vendite",
+          "Listini B2C o B2B riservati per rivenditori",
+          "Pagamenti con Stripe, carte, PayPal e bonifico",
+          "Gestione autonoma prodotti, spedizioni e coupon",
+        ],
+        ctaLabel: "Valuta WooCommerce",
+      },
+      {
+        id: "eco-shopify",
+        name: "Shopify",
+        tagline: "Stabilità immediata e checkout ad alta conversione",
+        popular: true,
+        idealFor: "Brand retail, moda, food e cosmetica che vogliono vendere subito senza pensieri tecnici.",
+        features: [
+          "Setup rapido con grafica personalizzata sul brand",
+          "Checkout ottimizzato per pagamenti veloci da mobile",
+          "Gestione ordini, resi e magazzino da app",
+          "Integrazione Apple Pay, Google Pay e corrieri",
+        ],
+        ctaLabel: "Valuta Shopify",
+      },
+      {
+        id: "eco-custom",
+        name: "Custom / Headless Next.js",
+        tagline: "Massima velocità e zero compromessi",
+        idealFor: "Aziende e store ad alto traffico che cercano prestazioni estreme e integrazioni su misura.",
+        features: [
+          "Core Web Vitals al top per SEO e conversioni",
+          "Design 100% proprietario fuori dagli schemi standard",
+          "Integrazione con gestionali, stock e Stripe API",
+          "Scalabilità globale su infrastruttura edge",
+        ],
+        ctaLabel: "Richiedi Analisi Custom",
+        previewUrl: "https://ermannotech.com",
+        previewLabel: "Vedi Store Ermanno Tech",
+      },
+    ],
+  },
+  {
+    id: "booking",
+    label: "Booking Diretto",
+    icon: CalendarDaysIcon,
+    summary:
+      "Sistemi proprietari per ricevere prenotazioni sul tuo sito risparmiando il 15–20% di commissioni ai portali esterni.",
+    detailHref: "/booking-hotel-ristoranti",
+    detailLabel: "Calcola il risparmio sulle commissioni OTA",
+    plans: [
+      {
+        id: "book-restaurant",
+        name: "Ristoranti & Tavoli",
+        tagline: "Prenotazione tavoli H24 & menù digitale",
+        idealFor: "Ristoranti, osterie, pizzerie e locali che vogliono eliminare i costi a coperto.",
+        features: [
+          "Prenotazioni online 24/7 con gestione fasce e sala",
+          "Conferma automatica su WhatsApp ed email",
+          "Menù digitale per smartphone con allergeni e QR",
+          "Zero commissioni per ogni coperto prenotato",
+        ],
+        ctaLabel: "Attiva per il Locale",
+        previewUrl: auraDemoUrl,
+        previewLabel: "Vedi Demo Aura Osteria",
+      },
+      {
+        id: "book-rental",
+        name: "B&B & Case Vacanza",
+        tagline: "Sync iCal + incasso diretto della caparra",
+        popular: true,
+        idealFor: "Case vacanza, B&B e affitti brevi che vogliono disintermediare Booking e Airbnb.",
+        features: [
+          "Booking engine proprietario integrato nel sito",
+          "Sincronizzazione iCal automatica (zero overbooking)",
+          "Incasso diretto della caparra su Stripe",
+          "Risparmi il 15–20% di commissioni OTA su ogni notte",
+        ],
+        ctaLabel: "Elimina le Commissioni",
+      },
+      {
+        id: "book-resort",
+        name: "Boutique Hotel & Resort",
+        tagline: "Suite, pacchetti extra & integrazione PMS",
+        idealFor: "Hotel, resort, agriturismi e stabilimenti con più camere o gestionale già attivo.",
+        features: [
+          "Preventivatore dinamico per date, camere e ospiti",
+          "Vendita extra (SPA, ombrelloni, esperienze)",
+          "Supporto multilingua (IT, EN, DE, FR) o sync PMS",
+          "Pannello proprietario per tariffe e blocchi date",
+        ],
+        ctaLabel: "Richiedi Demo Struttura",
+        previewUrl: seraphinaDemoUrl,
+        previewLabel: "Vedi Demo Villa Seraphina",
+      },
+    ],
+  },
+];
+
+function SolutionCard({
+  plan,
+  icon: Icon,
+  index,
+}: {
+  plan: SolutionPlan;
+  icon: ComponentType<{ className?: string }>;
+  index: number;
+}) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.06 }}
-      className={`relative flex flex-col rounded-3xl border overflow-hidden transition-all duration-300 ${
+    <motion.article
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.28, delay: index * 0.06 }}
+      className={`relative flex flex-col rounded-3xl border p-6 sm:p-7 transition-all duration-300 ${
         plan.popular
-          ? "border-zinc-700 bg-zinc-950/90 shadow-2xl shadow-black/80"
-          : "border-zinc-800/80 bg-zinc-950/80 shadow-xl shadow-black/60"
+          ? "border-indigo-500/70 bg-slate-900 ring-1 ring-indigo-500/30 shadow-2xl shadow-indigo-950/50"
+          : "border-slate-800 bg-slate-900/75 hover:border-slate-700 shadow-xl shadow-slate-950/60"
       }`}
     >
-      {/* Header */}
-      <div className="bg-zinc-900/90 p-6 relative overflow-hidden border-b border-zinc-800/80">
-        {plan.popular && (
-          <div className="absolute top-3.5 right-3.5 px-2.5 py-0.5 bg-white text-black rounded-full shadow-md">
-            <span className="text-[9px] font-black uppercase tracking-widest">Più Scelto</span>
-          </div>
-        )}
-        <div className="relative z-10">
-          <span className="text-2xl mb-1.5 block">{plan.icon}</span>
-          <h3 className="text-lg font-black text-white uppercase tracking-tight leading-tight">
-            {plan.name}
-          </h3>
-          <p className="text-zinc-400 text-xs font-normal mt-0.5">{plan.tagline}</p>
+      {/* Top bar */}
+      <div className="flex items-start justify-between gap-3 mb-5">
+        <div
+          className={`w-11 h-11 rounded-2xl border flex items-center justify-center shrink-0 ${
+            plan.popular
+              ? "bg-indigo-600/20 border-indigo-500/40 text-indigo-300"
+              : "bg-slate-950 border-slate-800 text-slate-300"
+          }`}
+          aria-hidden="true"
+        >
+          <Icon className="w-5 h-5" />
         </div>
+        {plan.popular && (
+          <span className="px-3 py-1 rounded-full bg-indigo-600 text-white text-[10px] font-black uppercase tracking-widest shadow-md">
+            Più Scelto
+          </span>
+        )}
       </div>
 
-      {/* Body */}
-      <div className="p-6 flex flex-col flex-grow bg-zinc-950/80">
-        {/* Ideal for */}
-        <div className="mb-3.5 p-2.5 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
-          <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-wider block mb-0.5">
-            Ideale per
-          </span>
-          <p className="text-zinc-300 text-xs font-medium leading-snug">
-            {plan.idealFor}
-          </p>
-        </div>
+      {/* Title & Tagline */}
+      <div className="mb-4">
+        <h3 className="text-xl font-black text-white tracking-tight leading-snug">
+          {plan.name}
+        </h3>
+        <p className="text-slate-400 text-xs mt-1 leading-relaxed">
+          {plan.tagline}
+        </p>
+      </div>
 
-        {/* Features */}
-        <div className="mb-3.5">
-          <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-wider block mb-1.5">
-            Incluso
-          </span>
-          <ul className="space-y-1">
-            {plan.features.slice(0, 3).map((feat) => (
-              <li key={feat} className="flex items-start gap-1.5 text-zinc-300 text-xs font-normal">
-                <span className="w-1.5 h-1.5 rounded-full bg-white mt-1.5 shrink-0" />
-                {feat}
-              </li>
-            ))}
-          </ul>
-        </div>
+      {/* Ideal for */}
+      <div className="mb-5 p-3.5 rounded-2xl bg-slate-950/75 border border-slate-800/90">
+        <span className="text-[10px] font-bold text-indigo-300 uppercase tracking-wider block mb-1">
+          Ideale per
+        </span>
+        <p className="text-slate-300 text-xs leading-relaxed">
+          {plan.idealFor}
+        </p>
+      </div>
 
-        {/* Tech stack */}
-        <div className="mt-auto pt-3 border-t border-zinc-800/80">
-          <div className="flex flex-wrap gap-1">
-            {plan.techStack.map((tech) => (
-              <span
-                key={tech}
-                className={`px-2 py-0.5 rounded-md text-[9px] font-medium uppercase tracking-wider border ${getTechBadgeClass(tech)}`}
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
+      {/* Features */}
+      <ul className="space-y-2.5 mb-6 flex-grow">
+        {plan.features.map((feat) => (
+          <li key={feat} className="flex items-start gap-2.5 text-slate-200 text-xs leading-relaxed">
+            <span className="mt-0.5 w-4 h-4 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+              <CheckIcon className="w-2.5 h-2.5 stroke-[3]" />
+            </span>
+            <span>{feat}</span>
+          </li>
+        ))}
+      </ul>
 
-        {/* Demo Link if available */}
-        {plan.demoUrl && (
+      {/* Actions */}
+      <div className="pt-4 border-t border-slate-800/80 space-y-2.5 mt-auto">
+        {plan.previewUrl && (
           <a
-            href={plan.demoUrl}
+            href={plan.previewUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 mt-3 rounded-xl text-[10px] font-bold uppercase tracking-wider text-white bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 transition-all shadow-sm"
+            className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-3 rounded-xl text-[11px] font-bold uppercase tracking-wider text-slate-200 bg-slate-950 border border-slate-800 hover:border-indigo-500/50 hover:text-white transition-all"
           >
-            <span>{plan.demoLabel || "Vedi Demo Live"}</span>
-            <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-            </svg>
+            <span>{plan.previewLabel || "Vedi Demo Live"}</span>
+            <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5 shrink-0" />
           </a>
         )}
 
-        {/* CTA */}
-        <motion.button
-          onClick={(e) => {
-            e.preventDefault();
-            window.dispatchEvent(new Event("open-chat"));
-          }}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.97 }}
-          className={`relative overflow-hidden group w-full py-3 ${plan.demoUrl ? "mt-2" : "mt-4"} rounded-xl font-black uppercase tracking-widest text-[10px] text-black text-center bg-white hover:bg-zinc-200 shadow-xl shadow-white/10 transition-all cursor-pointer`}
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new Event("open-chat"))}
+          className={`w-full py-3.5 px-4 rounded-xl font-black uppercase tracking-widest text-[11px] text-white transition-all cursor-pointer flex items-center justify-center gap-2 ${
+            plan.popular
+              ? "bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-600/25"
+              : "bg-slate-800 hover:bg-indigo-600 border border-slate-700 hover:border-indigo-500"
+          }`}
         >
-          <span className="relative z-10">Richiedi Informazioni</span>
-        </motion.button>
+          <span>{plan.ctaLabel}</span>
+          <ArrowRightIcon className="w-3.5 h-3.5" />
+        </button>
       </div>
-    </motion.div>
+    </motion.article>
   );
 }
 
-// ─── MAIN PACKAGES COMPONENT ─────────────────────────────────────────────────
-
 const Packages = () => {
-  const [activeTab, setActiveTab] = useState<"all" | "web" | "ecommerce" | "booking">("all");
+  const [activeTab, setActiveTab] = useState<TabId>("web");
+  const currentTab = tabs.find((t) => t.id === activeTab) ?? tabs[0];
 
   return (
-    <section className="relative w-full py-4 text-white">
-      <div className="max-w-screen-2xl mx-auto">
-        {/* Header */}
+    <div className="relative w-full text-white">
+      {/* Header */}
+      <div className="text-center max-w-3xl mx-auto mb-10 space-y-4">
+        <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs font-bold uppercase tracking-widest text-indigo-300 shadow-xs">
+          Soluzioni su Misura
+        </span>
+        <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight leading-tight">
+          Scegli la{" "}
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-white to-violet-300">
+            Soluzione
+          </span>{" "}
+          per la Tua Attività
+        </h2>
+        <p className="text-slate-400 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
+          Tre percorsi chiari per Siti Web, E-Commerce o Prenotazioni Dirette. Definiamo insieme la proposta su misura dopo una call gratuita di 15 minuti.
+        </p>
+
+        {/* Tab Switcher */}
+        <div className="pt-3 flex justify-center">
+          <div className="inline-flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 p-1.5 bg-slate-900 border border-slate-800 rounded-2xl sm:rounded-full w-full max-w-xs sm:max-w-none sm:w-auto shadow-lg">
+            {tabs.map((tab) => {
+              const Icon = tab.icon;
+              const isSelected = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl sm:rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer whitespace-nowrap ${
+                    isSelected
+                      ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/25 font-black"
+                      : "text-slate-400 hover:text-white hover:bg-slate-800/70"
+                  }`}
+                >
+                  <Icon className="w-4 h-4 shrink-0" />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Tab Panel */}
+      <AnimatePresence mode="wait">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center space-y-4 mb-10"
+          key={currentTab.id}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.22 }}
+          className="space-y-8"
         >
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-300 shadow-xs">
-            Soluzioni
-          </span>
-          <h2 className="text-3xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
-            Scegli la{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-200 to-zinc-400">
-              Soluzione
-            </span>
-          </h2>
-          <p className="text-zinc-400 text-sm md:text-base max-w-xl mx-auto leading-relaxed font-normal">
-            Siti, e-commerce e prenotazioni su misura. La proposta economica la definiamo insieme, dopo una call.
+          <p className="text-center text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto">
+            {currentTab.summary}
           </p>
 
-          {/* Tab Switcher Pills */}
-          <div className="w-full flex justify-center pb-4">
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-1.5 bg-zinc-900/90 backdrop-blur-md rounded-2xl sm:rounded-full border border-zinc-800 shadow-sm w-full max-w-xs sm:max-w-none sm:w-fit">
-              {[
-                { id: "all", label: "🌟 Tutti i Servizi" },
-                { id: "web", label: "🌐 Siti Web" },
-                { id: "ecommerce", label: "🛒 E-Commerce" },
-                { id: "booking", label: "📅 Booking Engine" },
-              ].map((tab) => {
-                const isSelected = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveTab(tab.id as "all" | "web" | "ecommerce" | "booking")}
-                    className={`px-4 py-3 sm:py-2 rounded-xl sm:rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer focus:outline-none select-none text-center whitespace-nowrap ${
-                      isSelected
-                        ? "bg-white text-black shadow-md font-black"
-                        : "text-zinc-400 hover:text-white hover:bg-zinc-800/60"
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+            {currentTab.plans.map((plan, index) => (
+              <SolutionCard
+                key={plan.id}
+                plan={plan}
+                icon={currentTab.icon}
+                index={index}
+              />
+            ))}
+          </div>
+
+          {/* Bottom Reassurance & Link to Dedicated SEO Page */}
+          <div className="rounded-2xl border border-slate-800 bg-slate-900/70 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <span className="text-slate-300 text-center sm:text-left">
+              Preventivo chiaro dopo una call gratuita di 15 minuti • Nessun canone mensile obbligatorio
+            </span>
+            <a
+              href={currentTab.detailHref}
+              className="inline-flex items-center gap-1.5 font-bold text-indigo-300 hover:text-white transition-colors shrink-0"
+            >
+              <span>{currentTab.detailLabel}</span>
+              <ArrowRightIcon className="w-3.5 h-3.5" />
+            </a>
           </div>
         </motion.div>
-
-        {/* Tab content */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.3 }}
-            className="space-y-16"
-          >
-            {/* WEB TAB */}
-            {(activeTab === "all" || activeTab === "web") && (
-              <div className="space-y-8">
-                {activeTab === "all" && (
-                  <h3 className="text-2xl font-black text-center text-white uppercase tracking-tight">
-                    Siti Web
-                  </h3>
-                )}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                  {packageList.map((pkg, index) => (
-                    <motion.div
-                      key={index}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: index * 0.1 }}
-                      whileHover={{ y: -4 }}
-                      className={`relative flex flex-col p-6 rounded-3xl border transition-all duration-300 ${
-                        pkg.popular
-                          ? "border-zinc-700 bg-zinc-950/90 shadow-2xl shadow-black/80"
-                          : "border-zinc-800/80 bg-zinc-950/80 shadow-xl shadow-black/60 hover:border-zinc-700"
-                      }`}
-                    >
-                      {pkg.popular && (
-                        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 bg-white text-black rounded-full shadow-lg z-20">
-                          <span className="text-[10px] font-black uppercase tracking-widest">Più Richiesto</span>
-                        </div>
-                      )}
-                      <div className="mb-4">
-                        <h3 className="text-lg font-black text-white mb-0.5 uppercase tracking-tight">
-                          {pkg.name}
-                        </h3>
-                        <p className="text-zinc-400 text-xs font-normal">{pkg.description}</p>
-                      </div>
-                      <ul className="space-y-2 mb-6 flex-grow">
-                        {pkg.features.map((feat) => (
-                          <li key={feat} className="flex items-center gap-2.5 text-zinc-300 text-xs font-normal">
-                            <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-white" />
-                            {feat}
-                          </li>
-                        ))}
-                      </ul>
-                      <motion.button
-                        onClick={(e) => {
-                          e.preventDefault();
-                          window.dispatchEvent(new Event("open-chat"));
-                        }}
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.97 }}
-                        className="relative overflow-hidden group w-full py-3 rounded-xl font-black uppercase tracking-widest text-[10px] text-black text-center bg-white hover:bg-zinc-200 shadow-xl shadow-white/10 transition-all cursor-pointer"
-                      >
-                        <span className="relative z-10">Parliamo del Progetto</span>
-                      </motion.button>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* ECOMMERCE TAB */}
-            {(activeTab === "all" || activeTab === "ecommerce") && (
-              <div className="space-y-8">
-                {activeTab === "all" && (
-                  <h3 className="text-2xl font-black text-center text-white uppercase tracking-tight">
-                    E-Commerce
-                  </h3>
-                )}
-                {/* Info banner */}
-                <div className="p-4 md:p-5 rounded-2xl bg-zinc-950 border border-zinc-800 shadow-sm">
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-                    <div className="text-2xl shrink-0">💡</div>
-                    <div>
-                      <p className="text-white font-bold text-sm uppercase tracking-tight">
-                        Quale piattaforma fa per te?
-                      </p>
-                      <p className="text-zinc-400 text-xs mt-0.5 leading-relaxed font-normal">
-                        La piattaforma cambia tempi, autonomia e manutenzione. La scelta giusta dipende da cosa vendi e da quanto vuoi gestire in prima persona.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                  {ecommercePlans.map((plan, index) => (
-                    <EcommerceCard key={plan.id} plan={plan} index={index} />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* BOOKING TAB */}
-            {(activeTab === "all" || activeTab === "booking") && (
-              <div className="space-y-8">
-                {activeTab === "all" && (
-                  <h3 className="text-2xl font-black text-center text-white uppercase tracking-tight">
-                    Booking Engine
-                  </h3>
-                )}
-                {/* Info banner */}
-                <div className="p-4 md:p-5 rounded-2xl bg-zinc-950 border border-zinc-800 shadow-sm">
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-                    <div className="text-2xl shrink-0">📅</div>
-                    <div>
-                      <p className="text-white font-bold text-sm uppercase tracking-tight">
-                        Disintermediazione &amp; Zero Commissioni
-                      </p>
-                      <p className="text-zinc-400 text-xs mt-0.5 leading-relaxed font-normal">
-                        Sistemi di prenotazione proprietari per ristoranti, B&amp;B e boutique hotel. <strong className="text-white font-bold">Risparmia fino al 20% di commissioni</strong> rispetto alle OTA (Booking.com, Airbnb, TheFork), con sincronizzazione iCal e incassi diretti su Stripe.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                  {bookingPlans.map((plan, index) => (
-                    <BookingCard key={plan.id} plan={plan} index={index} />
-                  ))}
-                </div>
-              </div>
-            )}
-          </motion.div>
-        </AnimatePresence>
-      </div>
-    </section>
+      </AnimatePresence>
+    </div>
   );
 };
 

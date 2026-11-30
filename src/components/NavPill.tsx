@@ -5,6 +5,9 @@ import {
   FolderIcon,
   ComputerDesktopIcon,
   Squares2X2Icon,
+  MapPinIcon,
+  ShoppingBagIcon,
+  CalendarDaysIcon,
   Bars3Icon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
@@ -16,9 +19,12 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { name: "Progetti", href: "#progetti", icon: FolderIcon },
-  { name: "Demo Live", href: "#demo", icon: ComputerDesktopIcon },
-  { name: "Soluzioni", href: "#pacchetti", icon: Squares2X2Icon },
+  { name: "Progetti", href: "/#progetti", icon: FolderIcon },
+  { name: "Demo Live", href: "/#demo", icon: ComputerDesktopIcon },
+  { name: "Soluzioni", href: "/#pacchetti", icon: Squares2X2Icon },
+  { name: "Siti Web Terracina & Latina", href: "/siti-web-terracina-latina", icon: MapPinIcon },
+  { name: "Realizzazione E-Commerce", href: "/realizzazione-ecommerce", icon: ShoppingBagIcon },
+  { name: "Booking Hotel & Ristoranti", href: "/booking-hotel-ristoranti", icon: CalendarDaysIcon },
 ];
 
 export default function NavPill() {
@@ -102,7 +108,7 @@ export default function NavPill() {
               M Solutions
             </span>
             <span className="text-[10px] text-zinc-500 font-medium leading-tight">
-              Web Developer
+              Terracina &amp; Remoto
             </span>
           </motion.div>
         </a>
@@ -157,7 +163,7 @@ export default function NavPill() {
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold text-zinc-800 hover:bg-zinc-100 transition-colors"
                   >
-                    <Icon className="h-4 w-4 text-zinc-500" />
+                    <Icon className="h-4 w-4 text-zinc-500 shrink-0" />
                     {item.name}
                   </a>
                 );
@@ -172,7 +178,7 @@ export default function NavPill() {
                 className="flex items-center justify-center gap-2 rounded-xl bg-zinc-900 hover:bg-black px-3 py-2.5 text-xs font-bold text-white transition-colors cursor-pointer"
               >
                 <SparklesIcon className="w-4 h-4 text-white" />
-                Richiedi Preventivo Gratuito
+                Richiedi Consulenza Gratuita
               </button>
             </div>
           </motion.div>

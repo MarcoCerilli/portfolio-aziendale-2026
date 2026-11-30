@@ -1,0 +1,81 @@
+---
+const steps = [
+  {
+    number: "01",
+    badge: "Gratis • 15 Minuti",
+    title: "Analisi Gratuita (In Zona o Online)",
+    description:
+      "Ci incontriamo di persona a Terracina e in provincia di Latina, oppure in videochiamata da tutta Italia. Analizziamo la tua attività, i tuoi clienti ideali e definiamo un preventivo chiaro.",
+    accent: "text-emerald-700 bg-emerald-50 border-emerald-200",
+  },
+  {
+    number: "02",
+    badge: "5–14 Giorni",
+    title: "Sviluppo Rapido con Anteprima Live",
+    description:
+      "Realizzo il sito su un link di anteprima privato accessibile da telefono e computer. Puoi controllare ogni pagina, testo e funzione in tempo reale prima del lancio ufficiale.",
+    accent: "text-indigo-700 bg-indigo-50 border-indigo-200",
+  },
+  {
+    number: "03",
+    badge: "100% Tuo",
+    title: "Lancio su Google & Autonomia Totale",
+    description:
+      "Pubblichiamo il progetto con SEO tecnica e locale configurata, collegamento a Google Search Console e una breve guida pratica per aggiornare tutto in autonomia senza canoni obbligatori.",
+    accent: "text-violet-700 bg-violet-50 border-violet-200",
+  },
+];
+---
+
+<section id="metodo" class="py-16 md:py-24 bg-white text-slate-900 border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-bold uppercase tracking-widest text-indigo-700 mb-4 shadow-xs">
+        Metodo Chiaro
+      </span>
+      <h2 class="text-3xl sm:text-5xl font-black text-slate-950 tracking-tight leading-tight mb-4">
+        Come Lavoriamo in{" "}
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">
+          3 Step Semplici
+        </span>
+      </h2>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+        Nessuna attesa infinita né passaggi complicati: dalla prima chiacchierata alla pubblicazione su Google con tempi certi e referente unico.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+      {steps.map((step) => (
+        <article class="rounded-3xl bg-slate-50 border border-slate-200 p-6 sm:p-8 shadow-sm hover:border-indigo-300 transition-colors flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span class="text-3xl font-black text-slate-950 tracking-tight">
+                {step.number}
+              </span>
+              <span class={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${step.accent}`}>
+                {step.badge}
+              </span>
+            </div>
+            <h3 class="text-xl font-black text-slate-950 tracking-tight mb-3">
+              {step.title}
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              {step.description}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="text-center">
+      <button
+        type="button"
+        onclick="window.dispatchEvent(new Event('open-chat'))"
+        class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-4 text-xs font-black uppercase tracking-widest shadow-lg shadow-indigo-600/20 transition-all hover:scale-[1.02] cursor-pointer"
+      >
+        Prenota la Tua Analisi Gratuita
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+  </div>
+</section>

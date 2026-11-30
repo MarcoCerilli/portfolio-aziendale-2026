@@ -1,15 +1,18 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 
-// I tuoi componenti React
 import Hero from "@/components/Hero";
 import BentoShowcase from "@/components/BentoShowcase";
-import TechStack from "@/components/TechStack";
 import TrustSection from "@/components/TrustSection";
 import Projects from "@/components/Projects";
 import DemoProjectsGrid from "@/components/DemoProjectsGrid";
 import Packages from "@/components/Packages";
+import ProcessSection from "@/components/ProcessSection.astro";
+import TechStack from "@/components/TechStack";
+import FaqSection from "@/components/FaqSection.astro";
 import { demoProducts } from "@/data/projects";
+import { homeFaqItems } from "@/data/faq";
+import { SITE } from "@/config/site";
 import { frontmatter as demoContent } from "@/content/sections/italian/demo-projects.md";
 import { demoSection } from "@/sections.schema";
 
@@ -21,39 +24,58 @@ const allDemoProducts = [
     features: demoSettings.features[product.name] ?? product.features,
   })),
 ];
+
+const faqSchema = {
+  "@type": "FAQPage",
+  "@id": `${SITE.url}/#faq`,
+  mainEntity: homeFaqItems.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
 ---
 
-<Layout>
-  <div class="min-h-screen bg-zinc-950 text-white">
-    {/* 1. HERO */}
+<Layout canonicalPath="/" jsonLd={faqSchema}>
+  <div class="min-h-screen bg-white text-slate-900">
+    {/* 1. HERO COMMERCIALE & POSIZIONAMENTO LOCALE/NAZIONALE (Midnight Slate) */}
     <Hero client:load />
 
-    {/* 2. BENTO SHOWCASE */}
+    {/* 2. BENTO SHOWCASE ORIENTATO AI RISULTATI (Light) */}
     <BentoShowcase client:visible />
 
-    {/* 3. STACK TECNOLOGICO */}
-    <TechStack client:visible />
-
-    {/* 4. RISULTATI & AFFIDABILITÀ */}
-    <section class="py-12 md:py-16 bg-zinc-100 border-t border-zinc-300">
+    {/* 3. RISULTATI & AFFIDABILITÀ */}
+    <section class="py-12 md:py-16 bg-slate-50 border-y border-slate-200">
       <TrustSection client:visible />
     </section>
 
-    {/* 5. PORTFOLIO PROGETTI */}
-    <section id="progetti" class="py-16 md:py-24 bg-zinc-950 text-white border-t border-zinc-800 w-full overflow-hidden">
+    {/* 4. PORTFOLIO PROGETTI (Light) */}
+    <section id="progetti" class="py-16 md:py-24 bg-white text-slate-900 w-full overflow-x-clip">
       <Projects client:visible />
     </section>
 
-    {/* 6. DEMO LIVE TEMPLATE (SEZIONE LIGHT A CONTRASTO) */}
-    <section id="demo" class="py-16 md:py-24 bg-zinc-100 text-zinc-900 border-y border-zinc-300 overflow-visible">
+    {/* 5. DEMO LIVE TEMPLATE (Slate-50 a contrasto morbido) */}
+    <section id="demo" class="py-16 md:py-24 bg-slate-50 text-slate-900 border-y border-slate-200 overflow-visible">
       <DemoProjectsGrid client:visible products={allDemoProducts} />
     </section>
 
-    {/* 7. PACCHETTI E PIANI */}
-    <section id="pacchetti" class="py-16 md:py-24 bg-zinc-900 text-white border-t border-zinc-800">
-      <div class="max-w-screen-2xl mx-auto px-6">
+    {/* 6. PACCHETTI E SOLUZIONI (Midnight Slate) */}
+    <section id="pacchetti" class="py-16 md:py-24 bg-slate-950 text-white border-y border-slate-800">
+      <div class="max-w-7xl mx-auto px-6">
         <Packages client:visible />
       </div>
     </section>
+
+    {/* 7. COME LAVORIAMO IN 3 STEP */}
+    <ProcessSection />
+
+    {/* 8. STACK TECNOLOGICO (CREDIBILITÀ TECNICA A SUPPORTO) */}
+    <TechStack client:visible />
+
+    {/* 9. DOMANDE FREQUENTI (FAQ) */}
+    <FaqSection />
   </div>
 </Layout>

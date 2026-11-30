@@ -1,0 +1,62 @@
+---
+import { homeFaqItems } from "@/data/faq";
+---
+
+<section id="faq" class="py-16 md:py-24 bg-white text-slate-900">
+  <div class="max-w-4xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-bold uppercase tracking-widest text-indigo-700 mb-4">
+        Domande Frequenti
+      </span>
+      <h2 class="text-3xl sm:text-5xl font-black text-slate-950 tracking-tight leading-tight mb-4">
+        Risposte Chiare Prima di{" "}
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">
+          Iniziare
+        </span>
+      </h2>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+        Tutto quello che imprenditori, ristoratori e strutture ricettive chiedono prima di affidarci il proprio progetto web.
+      </p>
+    </div>
+
+    <div class="space-y-3.5">
+      {homeFaqItems.map((item, idx) => (
+        <details
+          open={idx === 0}
+          class="group rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6 transition-colors open:bg-white open:border-indigo-400 open:shadow-sm"
+        >
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-950">
+            <span>{item.question}</span>
+            <span
+              aria-hidden="true"
+              class="shrink-0 w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center text-indigo-600 font-bold group-open:rotate-45 transition-transform duration-200"
+            >
+              +
+            </span>
+          </summary>
+          <p class="mt-3 pt-3 border-t border-slate-200 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            {item.answer}
+          </p>
+        </details>
+      ))}
+    </div>
+
+    <div class="mt-10 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5">
+      <div>
+        <h3 class="text-lg font-black text-slate-950 tracking-tight">
+          Hai una domanda specifica per la tua attività?
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Scrivici su WhatsApp o chiedi un preventivo gratuito: rispondiamo direttamente e senza impegno.
+        </p>
+      </div>
+      <button
+        type="button"
+        onclick="window.dispatchEvent(new Event('open-chat'))"
+        class="shrink-0 w-full sm:w-auto px-6 py-3.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs uppercase tracking-widest shadow-md shadow-indigo-600/20 transition-all cursor-pointer"
+      >
+        Richiedi Consulenza &rarr;
+      </button>
+    </div>
+  </div>
+</section>

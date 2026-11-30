@@ -23,10 +23,10 @@ interface FooterItem {
 }
 
 const items: FooterItem[] = [
-  { id: "top", name: "Home", href: "#", icon: HomeIcon, activeIcon: HomeSolid },
-  { id: "progetti", name: "Progetti", href: "#progetti", icon: FolderIcon, activeIcon: FolderSolid },
-  { id: "demo", name: "Demo", href: "#demo", icon: ComputerDesktopIcon, activeIcon: DesktopSolid },
-  { id: "pacchetti", name: "Soluzioni", href: "#pacchetti", icon: Squares2X2Icon, activeIcon: SquaresSolid },
+  { id: "top", name: "Home", href: "/", icon: HomeIcon, activeIcon: HomeSolid },
+  { id: "progetti", name: "Progetti", href: "/#progetti", icon: FolderIcon, activeIcon: FolderSolid },
+  { id: "demo", name: "Demo", href: "/#demo", icon: ComputerDesktopIcon, activeIcon: DesktopSolid },
+  { id: "pacchetti", name: "Soluzioni", href: "/#pacchetti", icon: Squares2X2Icon, activeIcon: SquaresSolid },
 ];
 
 export default function FooterPill() {

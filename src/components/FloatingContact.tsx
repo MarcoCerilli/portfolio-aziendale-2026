@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SiWhatsapp } from "react-icons/si";
 import { XMarkIcon, PaperAirplaneIcon, ArrowPathIcon } from "@heroicons/react/24/solid";
+import { SITE } from "@/config/site";
 
 interface Message {
   id: string;
@@ -25,7 +26,7 @@ const FloatingContact = () => {
     {
       id: "welcome-1",
       sender: "bot",
-      text: "Ciao! 👋 Sono Marco, sviluppatore web. Come posso aiutarti per la tua attività o il tuo nuovo progetto?",
+      text: "Ciao! 👋 Benvenuto in M Solutions Web. Operiamo a Terracina, in provincia di Latina e da remoto in tutta Italia: come possiamo aiutarti per la tua attività?",
       time: "Adesso",
     },
   ]);
@@ -92,9 +93,9 @@ const FloatingContact = () => {
     }, 450);
   };
 
-  const lastUserText = [...messages].reverse().find((m) => m.sender === "user")?.text || "Ciao Marco, vorrei informazioni per un progetto web.";
-  const whatsappUrl = `https://wa.me/393804291043?text=${encodeURIComponent(lastUserText)}`;
-  const mailtoUrl = `mailto:cerillimarco15@gmail.com?subject=${encodeURIComponent("Richiesta dal sito marcocerilli.it")}&body=${encodeURIComponent(lastUserText)}`;
+  const lastUserText = [...messages].reverse().find((m) => m.sender === "user")?.text || "Ciao, vorrei informazioni per un progetto web.";
+  const whatsappUrl = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(lastUserText)}`;
+  const mailtoUrl = `mailto:${SITE.email}?subject=${encodeURIComponent(`Richiesta dal sito ${SITE.brandName}`)}&body=${encodeURIComponent(lastUserText)}`;
 
   const handleSubmit = (e: React.SyntheticEvent) => {
     e.preventDefault();
@@ -102,7 +103,7 @@ const FloatingContact = () => {
   };
 
   return (
-    <aside aria-label="Chat di supporto in-app" className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+4.75rem)] right-4 md:bottom-6 md:right-6 z-[9999]">
+    <aside aria-label="Chat di supporto in-app" className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+1.25rem)] right-4 md:bottom-6 md:right-6 z-[9999]">
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -120,7 +121,7 @@ const FloatingContact = () => {
                   <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-[#25D366] border-2 border-[#008069]" />
                 </div>
                 <div className="leading-tight">
-                  <h4 className="font-bold text-sm text-white tracking-tight">Marco • Supporto Diretto</h4>
+                  <h4 className="font-bold text-sm text-white tracking-tight">M Solutions Web • Supporto Diretto</h4>
                   <p className="text-[11px] text-emerald-100 flex items-center gap-1.5 font-medium">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
                     Online • Risposta immediata
