@@ -96,13 +96,13 @@ const TechStack = () => {
               key={tech.name}
               variants={itemVariants}
               whileHover={{ y: -4 }}
-              className="group flex items-center gap-3.5 p-3.5 md:p-4 rounded-2xl border border-slate-200 bg-white hover:border-indigo-300 hover:scale-[1.02] shadow-xs hover:shadow-sm transition-all duration-300 cursor-default"
+              className="group flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-4 rounded-2xl border border-slate-200 bg-white hover:border-indigo-300 hover:scale-[1.02] shadow-xs hover:shadow-sm transition-all duration-300 cursor-default"
             >
-              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 group-hover:scale-110 transition-transform duration-300 shrink-0" aria-hidden="true">
-                <tech.icon className={`w-5 h-5 ${tech.color}`} />
+              <div className="p-2 sm:p-2.5 rounded-xl bg-slate-50 border border-slate-200 group-hover:scale-110 transition-transform duration-300 shrink-0" aria-hidden="true">
+                <tech.icon className={`w-4 h-4 sm:w-5 sm:h-5 ${tech.color}`} />
               </div>
               <div className="min-w-0">
-                <span className="text-sm font-bold text-slate-800 tracking-tight block truncate">
+                <span className="text-xs sm:text-sm font-bold text-slate-800 tracking-tight block truncate">
                   {tech.name}
                 </span>
               </div>

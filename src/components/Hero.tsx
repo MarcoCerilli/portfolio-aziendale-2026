@@ -22,7 +22,7 @@ const itemVariants: Variants = {
 
 const Hero = () => {
   return (
-    <section className="relative flex min-h-[92dvh] sm:min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-slate-950 pt-36 pb-20 sm:pt-40 md:pt-44 md:pb-28 lg:pt-36">
+    <section className="relative flex min-h-[92dvh] sm:min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-slate-950 pt-24 pb-16 sm:pt-32 md:pt-36 md:pb-24">
       {/* 1. FULL ABSTRACT TECH BACKGROUND (Midnight Slate) */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none">
         <img
@@ -41,21 +41,21 @@ const Hero = () => {
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="relative z-30 mx-auto flex w-full max-w-7xl flex-col items-center gap-12 px-6 lg:flex-row lg:gap-20"
+        className="relative z-30 mx-auto flex w-full max-w-7xl flex-col items-center gap-10 px-4 sm:px-6 lg:flex-row lg:gap-20"
       >
         {/* LATO SINISTRO: Testo & Posizionamento B2B */}
         <div className="flex flex-1 flex-col items-center text-center lg:items-start lg:text-left">
           <motion.div
             variants={itemVariants}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/90 px-3.5 py-1.5 text-xs font-bold tracking-wider text-zinc-300 uppercase shadow-sm backdrop-blur-md"
+            className="mb-5 inline-flex items-center gap-2 rounded-2xl sm:rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1.5 text-[10px] sm:text-xs font-bold tracking-wide sm:tracking-wider text-zinc-300 uppercase shadow-sm backdrop-blur-md"
           >
-            <span className="flex h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-            Terracina &amp; Provincia di Latina • Operativo da Remoto in tutta Italia
+            <span className="flex h-2 w-2 shrink-0 animate-pulse rounded-full bg-emerald-400" />
+            <span>Terracina (LT) &amp; Provincia • Remoto in tutta Italia</span>
           </motion.div>
 
           <motion.h1
             variants={itemVariants}
-            className="mb-6 text-4xl leading-[1.12] font-black tracking-tight text-white sm:text-5xl lg:text-6xl"
+            className="mb-4 sm:mb-6 text-[28px] leading-[1.15] font-black tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl"
           >
             Siti Web, E-Commerce e Prenotazioni Dirette{" "}
             <span className="bg-gradient-to-b from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent">
@@ -65,7 +65,7 @@ const Hero = () => {
 
           <motion.p
             variants={itemVariants}
-            className="mb-8 max-w-2xl text-base leading-relaxed font-normal text-zinc-400 sm:text-lg"
+            className="mb-6 sm:mb-8 max-w-2xl text-sm leading-relaxed font-normal text-zinc-400 sm:text-base lg:text-lg"
           >
             Progetto siti aziendali, negozi online e booking diretti pensati per
             farti trovare su Google a Terracina, in provincia di Latina e in
@@ -75,7 +75,7 @@ const Hero = () => {
 
           <motion.div
             variants={itemVariants}
-            className="mb-10 flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row"
+            className="mb-8 sm:mb-10 flex w-full flex-col items-center gap-3 sm:gap-4 sm:w-auto sm:flex-row"
           >
             <button
               type="button"
@@ -84,14 +84,14 @@ const Hero = () => {
                 e.preventDefault();
                 window.dispatchEvent(new Event("open-chat"));
               }}
-              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-indigo-600 px-8 py-4 text-xs font-black tracking-widest text-white uppercase shadow-xl shadow-indigo-600/25 transition-all hover:scale-[1.02] hover:bg-indigo-500 sm:w-auto"
+              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 sm:px-8 py-3.5 sm:py-4 text-[11px] sm:text-xs font-black tracking-wider sm:tracking-widest text-white uppercase shadow-xl shadow-indigo-600/25 transition-all hover:scale-[1.02] hover:bg-indigo-500 text-center sm:w-auto"
             >
-              Richiedi Consulenza Gratuita
-              <ArrowRightIcon className="h-4 w-4 text-white" />
+              <span>Richiedi Consulenza Gratuita</span>
+              <ArrowRightIcon className="h-4 w-4 shrink-0 text-white" />
             </button>
             <a
               href="#progetti"
-              className="flex w-full items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900/90 px-8 py-4 text-xs font-bold tracking-widest text-white uppercase transition-all hover:scale-[1.02] hover:bg-zinc-800 sm:w-auto"
+              className="flex w-full items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900/90 px-5 sm:px-8 py-3.5 sm:py-4 text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest text-white uppercase transition-all hover:scale-[1.02] hover:bg-zinc-800 text-center sm:w-auto"
             >
               Guarda i Progetti
             </a>
@@ -100,30 +100,30 @@ const Hero = () => {
           {/* Metriche di Performance e Garanzie Aziendali */}
           <motion.div
             variants={itemVariants}
-            className="grid w-full max-w-lg grid-cols-3 gap-4 border-t border-zinc-800/80 pt-6 sm:gap-8"
+            className="grid w-full max-w-lg grid-cols-3 gap-2.5 sm:gap-8 border-t border-zinc-800/80 pt-5 sm:pt-6"
           >
             <div className="text-center lg:text-left">
-              <div className="text-xl font-black text-white sm:text-2xl">
+              <div className="text-lg font-black text-white sm:text-2xl">
                 &lt; 0.8s
               </div>
-              <div className="text-[10px] font-medium text-zinc-500 sm:text-xs">
-                Apertura Istantanea Mobile
+              <div className="text-[10px] leading-snug font-medium text-zinc-400 sm:text-xs">
+                Apertura Mobile
               </div>
             </div>
             <div className="text-center lg:text-left">
-              <div className="text-xl font-black text-white sm:text-2xl">
+              <div className="text-lg font-black text-white sm:text-2xl">
                 0%
               </div>
-              <div className="text-[10px] font-medium text-zinc-500 sm:text-xs">
-                Commissioni su Prenotazioni
+              <div className="text-[10px] leading-snug font-medium text-zinc-400 sm:text-xs">
+                Commissioni OTA
               </div>
             </div>
             <div className="text-center lg:text-left">
-              <div className="text-xl font-black text-white sm:text-2xl">
+              <div className="text-lg font-black text-white sm:text-2xl">
                 1:1
               </div>
-              <div className="text-[10px] font-medium text-zinc-500 sm:text-xs">
-                In Zona o da Remoto
+              <div className="text-[10px] leading-snug font-medium text-zinc-400 sm:text-xs">
+                Supporto Diretto
               </div>
             </div>
           </motion.div>
@@ -132,18 +132,18 @@ const Hero = () => {
         {/* LATO DESTRO: Scheda Valore Commerciale & Garanzie B2B Reali */}
         <motion.div
           variants={itemVariants}
-          className="relative mt-8 w-full max-w-lg flex-1 lg:mt-0 lg:max-w-xl"
+          className="relative mt-4 w-full max-w-lg flex-1 lg:mt-0 lg:max-w-xl"
         >
           <div className="relative w-full">
             {/* Halo di sfondo discreto */}
             <div className="pointer-events-none absolute -inset-1.5 rounded-[32px] bg-gradient-to-r from-indigo-500/20 via-violet-500/15 to-cyan-500/10 opacity-75 blur-xl" />
 
             {/* Main Deliverables Card */}
-            <div className="relative z-10 rounded-3xl border border-slate-800 bg-slate-900/90 p-6 shadow-2xl shadow-slate-950 backdrop-blur-xl sm:p-8">
+            <div className="relative z-10 rounded-3xl border border-slate-800 bg-slate-900/90 p-5 shadow-2xl shadow-slate-950 backdrop-blur-xl sm:p-8">
               {/* Header Scheda */}
-              <div className="mb-5 flex items-center justify-between gap-3 border-b border-slate-800 pb-4">
-                <div className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-950 px-3 py-1 text-xs font-bold tracking-wider text-slate-200 uppercase">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+                <div className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-950 px-3 py-1 text-[10px] sm:text-xs font-bold tracking-wider text-slate-200 uppercase">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
                   Sviluppo Web &amp; E-Commerce B2B
                 </div>
                 <span className="text-[11px] font-bold text-zinc-400">
@@ -224,10 +224,10 @@ const Hero = () => {
                   e.preventDefault();
                   window.dispatchEvent(new Event("open-chat"));
                 }}
-                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3.5 text-xs font-black tracking-widest text-white uppercase shadow-xl shadow-indigo-600/25 transition-all hover:bg-indigo-500"
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3.5 text-[11px] sm:text-xs font-black tracking-wider sm:tracking-widest text-white uppercase shadow-xl shadow-indigo-600/25 transition-all hover:bg-indigo-500 text-center"
               >
-                Richiedi Preventivo Gratuito per la Tua Attività
-                <span className="text-sm">&rarr;</span>
+                <span>Richiedi Preventivo Gratuito</span>
+                <span className="text-sm shrink-0">&rarr;</span>
               </button>
             </div>
           </div>

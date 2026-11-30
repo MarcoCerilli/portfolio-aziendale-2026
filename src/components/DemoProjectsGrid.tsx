@@ -54,7 +54,7 @@ function DemoProjectCard({ product }: { product: DemoProduct }) {
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.3, ease: "easeOut" }}
-      className="group relative w-[85vw] max-w-[420px] sm:w-[400px] md:w-[450px] lg:w-[480px] shrink-0 snap-start bg-white text-slate-900 rounded-3xl border border-slate-200 hover:border-indigo-300 flex flex-col hover:-translate-y-1.5 transition-all duration-300 select-none shadow-lg shadow-slate-200/70 hover:shadow-xl overflow-hidden"
+      className="group relative w-[86vw] max-w-[360px] sm:w-[400px] md:w-[450px] lg:w-[480px] shrink-0 snap-start bg-white text-slate-900 rounded-3xl border border-slate-200 hover:border-indigo-300 flex flex-col hover:-translate-y-1.5 transition-all duration-300 select-none shadow-lg shadow-slate-200/70 hover:shadow-xl overflow-hidden"
     >
       {/* PREVIEW SCREENSHOT */}
       {hasLink ? (
@@ -119,7 +119,7 @@ function DemoProjectCard({ product }: { product: DemoProduct }) {
       )}
 
       {/* BODY */}
-      <div className="p-5 sm:p-6 flex flex-col grow bg-white text-slate-900">
+      <div className="p-4 sm:p-6 flex flex-col grow bg-white text-slate-900">
         <div className="mb-2.5">
           <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border mb-1.5 ${getCategoryBadgeClass(product.category)}`}>
             {product.category}
@@ -203,7 +203,7 @@ export default function DemoProjectsGrid({ products }: DemoProjectsGridProps) {
           <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
           Sistemi Pronti da Personalizzare
         </span>
-        <h2 className="text-3xl md:text-5xl font-black text-slate-950 tracking-tight leading-tight">
+        <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-950 tracking-tight leading-tight">
           Demo Interattive{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">
             Live
@@ -215,7 +215,7 @@ export default function DemoProjectsGrid({ products }: DemoProjectsGridProps) {
 
         {/* Filtri con conteggio */}
         <div className="w-full pt-3 flex justify-center">
-          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-1.5 bg-white rounded-2xl border border-slate-200 shadow-xs max-w-full">
+          <div className="flex sm:flex-wrap items-center justify-start sm:justify-center gap-1.5 sm:gap-2 p-1.5 bg-white rounded-2xl border border-slate-200 shadow-xs max-w-full overflow-x-auto scrollbar-none">
             {filterCategories.map((cat) => (
               <button
                 key={cat}
@@ -225,7 +225,7 @@ export default function DemoProjectsGrid({ products }: DemoProjectsGridProps) {
                   setFilter(cat);
                   scrollRef.current?.scrollTo({ left: 0 });
                 }}
-                className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wide transition-all duration-200 cursor-pointer ${
+                className={`whitespace-nowrap shrink-0 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wide transition-all duration-200 cursor-pointer ${
                   filter === cat
                     ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/20 font-black"
                     : "text-slate-700 hover:text-slate-950 hover:bg-slate-100 font-bold"

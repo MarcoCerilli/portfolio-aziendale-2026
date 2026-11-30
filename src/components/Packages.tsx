@@ -215,7 +215,7 @@ function SolutionCard({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.28, delay: index * 0.06 }}
-      className={`relative flex flex-col rounded-3xl border p-6 sm:p-7 transition-all duration-300 ${
+      className={`relative flex flex-col rounded-3xl border p-5 sm:p-7 transition-all duration-300 ${
         plan.popular
           ? "border-indigo-500/70 bg-slate-900 ring-1 ring-indigo-500/30 shadow-2xl shadow-indigo-950/50"
           : "border-slate-800 bg-slate-900/75 hover:border-slate-700 shadow-xl shadow-slate-950/60"
@@ -289,14 +289,14 @@ function SolutionCard({
         <button
           type="button"
           onClick={() => window.dispatchEvent(new Event("open-chat"))}
-          className={`w-full py-3.5 px-4 rounded-xl font-black uppercase tracking-widest text-[11px] text-white transition-all cursor-pointer flex items-center justify-center gap-2 ${
+          className={`w-full py-3 sm:py-3.5 px-4 rounded-xl font-black uppercase tracking-wider sm:tracking-widest text-[11px] text-white text-center transition-all cursor-pointer flex items-center justify-center gap-2 ${
             plan.popular
               ? "bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-600/25"
               : "bg-slate-800 hover:bg-indigo-600 border border-slate-700 hover:border-indigo-500"
           }`}
         >
           <span>{plan.ctaLabel}</span>
-          <ArrowRightIcon className="w-3.5 h-3.5" />
+          <ArrowRightIcon className="w-3.5 h-3.5 shrink-0" />
         </button>
       </div>
     </motion.article>
@@ -314,7 +314,7 @@ const Packages = () => {
         <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs font-bold uppercase tracking-widest text-indigo-300 shadow-xs">
           Soluzioni su Misura
         </span>
-        <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight leading-tight">
+        <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
           Scegli la{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-white to-violet-300">
             Soluzione
@@ -327,7 +327,7 @@ const Packages = () => {
 
         {/* Tab Switcher */}
         <div className="pt-3 flex justify-center">
-          <div className="inline-flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 p-1.5 bg-slate-900 border border-slate-800 rounded-2xl sm:rounded-full w-full max-w-xs sm:max-w-none sm:w-auto shadow-lg">
+          <div className="grid grid-cols-3 sm:inline-flex items-stretch sm:items-center gap-1 sm:gap-1.5 p-1.5 bg-slate-900 border border-slate-800 rounded-2xl sm:rounded-full w-full sm:w-auto shadow-lg">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isSelected = activeTab === tab.id;
@@ -337,7 +337,7 @@ const Packages = () => {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl sm:rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer whitespace-nowrap ${
+                  className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-normal sm:tracking-wider leading-tight text-center transition-all duration-200 cursor-pointer ${
                     isSelected
                       ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/25 font-black"
                       : "text-slate-400 hover:text-white hover:bg-slate-800/70"
@@ -378,7 +378,7 @@ const Packages = () => {
           </div>
 
           {/* Bottom Reassurance & Link to Dedicated SEO Page */}
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/70 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+          <div className="rounded-2xl border border-slate-800 bg-slate-900/70 px-4 sm:px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-center sm:text-left leading-relaxed">
             <span className="text-slate-300 text-center sm:text-left">
               Preventivo chiaro dopo una call gratuita di 15 minuti • Nessun canone mensile obbligatorio
             </span>

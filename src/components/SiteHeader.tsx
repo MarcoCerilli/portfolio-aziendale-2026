@@ -100,7 +100,7 @@ export default function SiteHeader() {
               <img
                 src="/images/logo.png"
                 alt="M Solutions Web"
-                className="h-9 md:h-10 w-auto object-contain"
+                className="h-7 sm:h-9 md:h-10 w-auto object-contain"
                 width="210"
                 height="40"
               />
@@ -186,7 +186,7 @@ export default function SiteHeader() {
           </nav>
 
           {/* Right: Desktop CTA & Mobile actions */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={handleOpenChat}
@@ -199,9 +199,9 @@ export default function SiteHeader() {
             <button
               type="button"
               onClick={handleOpenChat}
-              className="md:hidden inline-flex items-center rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-2 text-[11px] font-black uppercase tracking-wider shadow-sm shadow-indigo-600/20 cursor-pointer"
+              className="md:hidden inline-flex items-center rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-[11px] font-black uppercase tracking-wide shadow-sm shadow-indigo-600/20 cursor-pointer"
             >
-              Consulenza
+              Preventivo
             </button>
 
             <button

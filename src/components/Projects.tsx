@@ -49,7 +49,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <article
       aria-label={project.title}
-      className="relative w-[85vw] max-w-[420px] sm:w-[400px] md:w-[450px] lg:w-[480px] shrink-0 snap-start bg-white text-slate-900 rounded-3xl border border-slate-200 hover:border-indigo-300 flex flex-col hover:-translate-y-1.5 transition-all duration-300 group select-none shadow-lg shadow-slate-200/70 hover:shadow-xl overflow-hidden"
+      className="relative w-[86vw] max-w-[360px] sm:w-[400px] md:w-[450px] lg:w-[480px] shrink-0 snap-start bg-white text-slate-900 rounded-3xl border border-slate-200 hover:border-indigo-300 flex flex-col hover:-translate-y-1.5 transition-all duration-300 group select-none shadow-lg shadow-slate-200/70 hover:shadow-xl overflow-hidden"
     >
       {/* PREVIEW SCREENSHOT */}
       <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-950 border-b border-slate-200">
@@ -104,7 +104,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       </div>
 
       {/* BODY */}
-      <div className="p-5 sm:p-6 flex flex-col grow bg-white text-slate-900">
+      <div className="p-4 sm:p-6 flex flex-col grow bg-white text-slate-900">
         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border mb-2.5 self-start ${getCategoryBadgeClass(project.category)}`}>
           {project.category}
         </span>
@@ -171,7 +171,7 @@ export default function ProjectsCarousel() {
         <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-bold uppercase tracking-widest text-indigo-700">
           Case Studies &amp; Lavori Realizzati
         </span>
-        <h2 className="text-3xl md:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight leading-tight">
+        <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-950 tracking-tight leading-tight">
           Progetti{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">
             Selezionati
@@ -183,7 +183,7 @@ export default function ProjectsCarousel() {
 
         {/* Filtri Chiari ad alto contrasto con conteggio */}
         <div className="w-full pt-3 flex justify-center">
-          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-1.5 bg-slate-100 rounded-2xl border border-slate-200 shadow-xs max-w-full">
+          <div className="flex sm:flex-wrap items-center justify-start sm:justify-center gap-1.5 sm:gap-2 p-1.5 bg-slate-100 rounded-2xl border border-slate-200 shadow-xs max-w-full overflow-x-auto scrollbar-none">
             {filterCategories.map((cat) => (
               <button
                 key={cat}
@@ -193,7 +193,7 @@ export default function ProjectsCarousel() {
                   setFilter(cat);
                   scrollRef.current?.scrollTo({ left: 0 });
                 }}
-                className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wide transition-all duration-200 cursor-pointer ${
+                className={`whitespace-nowrap shrink-0 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wide transition-all duration-200 cursor-pointer ${
                   filter === cat
                     ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/20 font-black"
                     : "text-slate-700 font-bold hover:text-slate-950 hover:bg-white"

@@ -60,7 +60,7 @@ export default function BentoShowcase() {
             <SparklesIcon className="w-4 h-4 text-indigo-600" />
             Risultati Concreti
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-slate-950 tracking-tight leading-tight mb-4">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-tight mb-4">
             Un Sito Progettato per Vendere e{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">
               Farti Trovare su Google
@@ -78,7 +78,7 @@ export default function BentoShowcase() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="md:col-span-2 lg:col-span-2 rounded-3xl bg-slate-50/90 border border-slate-200 hover:border-indigo-300 p-6 sm:p-8 flex flex-col justify-between group relative overflow-hidden shadow-sm hover:shadow-md transition-all duration-300"
+            className="md:col-span-2 lg:col-span-2 rounded-3xl bg-slate-50/90 border border-slate-200 hover:border-indigo-300 p-5 sm:p-8 flex flex-col justify-between group relative overflow-hidden shadow-sm hover:shadow-md transition-all duration-300"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
               <div>
@@ -86,7 +86,7 @@ export default function BentoShowcase() {
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   Progetto in Evidenza • Live Production
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight">
+                <h3 className="text-xl sm:text-3xl font-black text-slate-950 tracking-tight">
                   Tornesi Immobiliare — Portale Immobiliare &amp; CRM su Misura
                 </h3>
               </div>
@@ -94,10 +94,10 @@ export default function BentoShowcase() {
                 href="https://www.tornesiimmobiliare.it"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-white font-black text-xs uppercase tracking-wider hover:bg-indigo-500 transition-all shrink-0 shadow-md shadow-indigo-600/20 cursor-pointer self-start sm:self-auto"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-xl bg-indigo-600 text-white font-black text-xs uppercase tracking-wider hover:bg-indigo-500 transition-all shrink-0 shadow-md shadow-indigo-600/20 cursor-pointer w-full sm:w-auto"
               >
                 Visita Portale
-                <ArrowTopRightOnSquareIcon className="w-4 h-4 text-white" />
+                <ArrowTopRightOnSquareIcon className="w-4 h-4 shrink-0 text-white" />
               </a>
             </div>
 
@@ -114,14 +114,14 @@ export default function BentoShowcase() {
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-1 rounded-lg bg-slate-950/85 backdrop-blur-md border border-slate-800 text-[10px] font-bold text-white uppercase tracking-wider">
+              <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg bg-slate-950/85 backdrop-blur-md border border-slate-800 text-[9px] sm:text-[10px] font-bold text-white uppercase tracking-wider">
                   Portale Immobiliare
                 </span>
-                <span className="px-2.5 py-1 rounded-lg bg-slate-950/85 backdrop-blur-md border border-slate-800 text-[10px] font-bold text-emerald-400 uppercase tracking-wider">
+                <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg bg-slate-950/85 backdrop-blur-md border border-slate-800 text-[9px] sm:text-[10px] font-bold text-emerald-400 uppercase tracking-wider">
                   CRM Proprietario
                 </span>
-                <span className="px-2.5 py-1 rounded-lg bg-slate-950/85 backdrop-blur-md border border-slate-800 text-[10px] font-bold text-slate-200 uppercase tracking-wider">
+                <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg bg-slate-950/85 backdrop-blur-md border border-slate-800 text-[9px] sm:text-[10px] font-bold text-slate-200 uppercase tracking-wider">
                   SEO &amp; Performance
                 </span>
               </div>
@@ -134,7 +134,7 @@ export default function BentoShowcase() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="rounded-3xl bg-slate-50/90 border border-slate-200 hover:border-indigo-300 p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
+            className="rounded-3xl bg-slate-50/90 border border-slate-200 hover:border-indigo-300 p-5 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
           >
             <div>
               <div className="flex items-center gap-3.5 mb-6">
@@ -204,7 +204,7 @@ export default function BentoShowcase() {
                   e.preventDefault();
                   window.dispatchEvent(new Event("open-chat"));
                 }}
-                className="w-full mt-2 flex items-center justify-center gap-2 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs uppercase tracking-widest shadow-lg shadow-indigo-600/20 transition-all cursor-pointer"
+                className="w-full mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-[11px] sm:text-xs uppercase tracking-wider shadow-lg shadow-indigo-600/20 transition-all cursor-pointer text-center"
               >
                 <ChatBubbleBottomCenterTextIcon className="w-4 h-4 text-white" />
                 Richiedi Preventivo Rapido
@@ -218,7 +218,7 @@ export default function BentoShowcase() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.15 }}
-            className="rounded-3xl bg-slate-50/90 border border-slate-200 hover:border-indigo-300 p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
+            className="rounded-3xl bg-slate-50/90 border border-slate-200 hover:border-indigo-300 p-5 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
           >
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-[10px] font-bold uppercase tracking-wider text-indigo-700 mb-4 shadow-xs">
@@ -258,7 +258,7 @@ export default function BentoShowcase() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="md:col-span-2 lg:col-span-2 rounded-3xl bg-slate-50/90 border border-slate-200 hover:border-indigo-300 p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
+            className="md:col-span-2 lg:col-span-2 rounded-3xl bg-slate-50/90 border border-slate-200 hover:border-indigo-300 p-5 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
           >
             <div>
               <div className="flex items-center justify-between gap-4 mb-4">
