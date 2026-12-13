@@ -1,14 +1,16 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import { SITE } from "@/config/site";
-import { projectsList } from "@/data/projects";
+import Layout from "../layouts/main.astro";
+import Project from "../components/project.astro";
+import projects from "../collections/projects.json";
+import demos from "../collections/demos.json";
+import { SITE } from "../config/site";
 
-const pageTitle = "Booking Diretto per Hotel, B&B, Case Vacanza e Ristoranti | Zero Commissioni — M Solutions Web";
+const pageTitle = `Booking Diretto per Hotel, B&B, Case Vacanza e Ristoranti | Zero Commissioni — ${SITE.brandName}`;
 const pageDescription =
   "Siti web con prenotazione diretta senza commissioni OTA per hotel, B&B, case vacanza e ristoranti a Terracina, litorale pontino e in tutta Italia. Sincronizzazione iCal e pagamenti Stripe.";
 
-const bookingCases = projectsList.filter((p) =>
-  ["Big Mama Terracina", "Casa Vacanze Porta Maggio", "Villa Seraphina Resort & SPA", "Aura Osteria Contemporanea"].includes(p.title),
+const bookingCases = [...projects, ...demos].filter((p) =>
+  ["Big Mama Terracina", "Casa Vacanze Porta Maggio", "Villa Seraphina Resort & SPA", "Aura Osteria Contemporanea"].includes(p.name),
 );
 
 const solutions = [
@@ -16,21 +18,21 @@ const solutions = [
     title: "Case Vacanza, B&B & Affitti Brevi",
     subtitle: "Sincronizzazione iCal + Caparra Diretta",
     description:
-      "Calendario unificato sincronizzato in automatico con Airbnb, Booking.com e VRBO per evitare doppie prenotazioni. Il cliente verifica le date, calcola pulizie e soggiorno e versa la caparra direttamente su Stripe.",
-    saving: "Risparmi il 15–20% di commissioni OTA su ogni prenotazione diretta.",
+      "Calendario unificato sincronizzato in automatico con Airbnb, Booking.com e VRBO per evitare doppie prenotazioni. Il cliente verifica le date e versa la caparra direttamente su Stripe.",
+    saving: "Risparmi il 15–20% di commissioni OTA su ogni prenotazione.",
   },
   {
     title: "Boutique Hotel, Resort & Stabilimenti",
     subtitle: "Camere, Suite & Pacchetti Extra",
     description:
-      "Preventivatore dinamico per date e ospiti, vendita di servizi aggiuntivi (SPA, ombrelloni, degustazioni, transfer) e pannello proprietario per gestire disponibilità e tariffe stagionali.",
+      "Preventivatore dinamico per date e ospiti, vendita servizi aggiuntivi (SPA, ombrelloni, degustazioni) e pannello proprietario per disponibilità e tariffe stagionali.",
     saving: "Trasforma chi ti cerca su Google Maps in prenotazione diretta.",
   },
   {
     title: "Ristoranti, Osterie & Pizzerie",
     subtitle: "Prenotazione Tavoli H24 & Menù Digitale",
     description:
-      "Prenotazione tavoli online 24/7 con gestione fasce orarie, conferma automatica su WhatsApp ed email, zero costi a coperto e menù digitale ottimizzato per smartphone e QR code.",
+      "Prenotazione tavoli online 24/7 con gestione fasce orarie, conferma automatica su WhatsApp ed email, zero costi a coperto e menù digitale QR per smartphone.",
     saving: "Zero commissioni per ogni coperto prenotato dal tuo sito.",
   },
 ];
@@ -59,141 +61,99 @@ const jsonLd = [
 ---
 
 <Layout title={pageTitle} description={pageDescription} canonicalPath="/booking-hotel-ristoranti" jsonLd={jsonLd}>
-  {/* Hero ROI Disintermediazione (Midnight Slate) */}
-  <section class="bg-slate-950 text-white pt-24 pb-14 sm:pt-32 md:pt-36 md:pb-20 border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="inline-flex items-center gap-2 rounded-2xl sm:rounded-full border border-slate-800 bg-slate-900 px-3 sm:px-3.5 py-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-wide sm:tracking-wider text-emerald-400 mb-5 sm:mb-6">
-        <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
-        <span>Ospitalità &amp; Ristorazione • Litorale Pontino &amp; Tutta Italia</span>
+  <section class="max-w-4xl mx-auto px-6 sm:px-7 lg:px-0 my-12 space-y-12">
+    {/* Hero */}
+    <div class="space-y-5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-dashed border-neutral-300 dark:border-neutral-700 text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+        Ospitalità &amp; Ristorazione • Litorale Pontino &amp; Tutta Italia
       </div>
 
-      <h1 class="text-2xl sm:text-4xl lg:text-6xl font-black tracking-tight leading-[1.15] mb-5 sm:mb-6 max-w-4xl">
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-neutral-900 dark:text-neutral-100">
         Prenotazioni Dirette per Hotel, B&amp;B e Ristoranti{" "}
-        <span class="bg-gradient-to-b from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
-          Senza Commissioni del 15–20%.
-        </span>
+        <span class="text-indigo-600 dark:text-indigo-400">Senza Commissioni del 15–20%.</span>
       </h1>
 
-      <p class="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-3xl mb-7 sm:mb-8">
+      <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-3xl">
         Ogni prenotazione che arriva dai portali esterni ti costa fino al 20% di margine. Realizziamo siti veloci con motore di prenotazione proprietario: il cliente ti trova su Google o Google Maps, prenota sul tuo sito e i soldi arrivano subito sul tuo conto.
       </p>
 
-      <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
-        <button
-          type="button"
-          onclick="window.dispatchEvent(new Event('open-chat'))"
-          class="cursor-pointer w-full sm:w-auto px-5 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-center transition-all shadow-xl shadow-indigo-600/25"
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a
+          href={`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent("Ciao, vorrei informazioni per un sito con booking diretto senza commissioni.")}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors"
         >
           Richiedi Consulenza Gratuita &rarr;
-        </button>
+        </a>
         <a
           href="https://demo-villa-seraphina-hotel.onrender.com/"
           target="_blank"
           rel="noopener noreferrer"
-          class="w-full sm:w-auto px-5 sm:px-8 py-3.5 sm:py-4 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-white font-bold text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-center transition-all"
+          class="px-5 py-2.5 rounded-full border border-dashed border-neutral-300 dark:border-neutral-700 text-xs font-semibold text-neutral-800 dark:text-neutral-200 hover:border-indigo-500 transition-colors"
         >
           Prova Demo Hotel &amp; SPA
         </a>
       </div>
     </div>
-  </section>
 
-  {/* Esempio Concreto di Risparmio + 3 Soluzioni (Light) */}
-  <section class="bg-slate-50 text-slate-900 py-16 md:py-24 border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-6 space-y-12">
-      <div class="rounded-3xl bg-white border border-slate-200 p-5 sm:p-10 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-        <div class="max-w-2xl">
-          <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold uppercase tracking-wider text-emerald-700 mb-3">
-            Calcolo Reale
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-slate-950 mb-2">
-            Quanto Ti Costano le Commissioni in Una Stagione?
-          </h2>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Su €30.000 di prenotazioni stagionali tramite OTA, una commissione media del 18% significa <strong class="text-slate-950">€5.400 lasciati agli intermediari ogni anno</strong>. Spostare anche solo parte di quei clienti sul tuo sito diretto ripaga l&apos;investimento già nei primi mesi.
-          </p>
-        </div>
-        <div class="shrink-0 rounded-2xl bg-indigo-600 text-white px-6 py-5 text-center w-full lg:w-auto shadow-lg shadow-indigo-600/20">
-          <div class="text-3xl font-black text-white">0%</div>
-          <div class="text-xs font-bold uppercase tracking-wider text-indigo-100 mt-1">
-            Commissioni su Prenotazione
-          </div>
-        </div>
+    {/* Calcolo Reale */}
+    <div class="p-6 sm:p-8 rounded-2xl border border-dashed border-indigo-400 dark:border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/30 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div class="max-w-xl">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-2">
+          Quanto Ti Costano le Commissioni in Una Stagione?
+        </h2>
+        <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+          Su €30.000 di prenotazioni stagionali tramite OTA, una commissione media del 18% significa <strong>€5.400 lasciati agli intermediari ogni anno</strong>. Spostare anche solo parte di quei clienti sul tuo sito diretto ripaga l&apos;investimento già nei primi mesi.
+        </p>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {solutions.map((item) => (
-          <article class="rounded-3xl bg-white border border-slate-200 p-7 shadow-sm hover:border-indigo-300 transition-colors flex flex-col justify-between">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">{item.subtitle}</span>
-              <h3 class="text-xl font-black text-slate-950 mt-1 mb-3">{item.title}</h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-4">{item.description}</p>
-            </div>
-            <div class="pt-4 border-t border-slate-100 text-xs font-bold text-emerald-700">
-              {item.saving}
-            </div>
-          </article>
-        ))}
+      <div class="shrink-0 text-center px-6 py-4 rounded-xl bg-indigo-600 text-white">
+        <div class="text-3xl font-bold">0%</div>
+        <div class="text-[10px] font-semibold uppercase tracking-wider mt-1">Commissioni</div>
       </div>
     </div>
-  </section>
 
-  {/* Strutture Live e Demo Interattive (White + Midnight Slate CTA box) */}
-  <section class="bg-white text-slate-900 py-16 md:py-24">
-    <div class="max-w-6xl mx-auto px-6 space-y-12">
-      <div>
-        <h2 class="text-2xl sm:text-4xl font-black text-slate-950 tracking-tight mb-3">
-          Strutture Già Online &amp; Demo Interattive da Provare Subito
-        </h2>
-        <p class="text-sm text-slate-600 max-w-2xl mb-8">
-          Qui non parliamo di teoria: puoi provare dal vivo sia strutture ricettive reali attive a Terracina sia le demo dedicate a hotel e ristorazione.
-        </p>
+    {/* 3 Soluzioni */}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {
+        solutions.map((item) => (
+          <article class="p-6 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                {item.subtitle}
+              </span>
+              <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100 mt-1 mb-2">
+                {item.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
+                {item.description}
+              </p>
+            </div>
+            <p class="pt-3 border-t border-dashed border-neutral-200 dark:border-neutral-800 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+              {item.saving}
+            </p>
+          </article>
+        ))
+      }
+    </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {bookingCases.map((project) => (
-            <article class="rounded-3xl border border-slate-200 bg-slate-50/70 p-6 flex flex-col justify-between shadow-sm hover:border-indigo-300 transition-colors">
-              <div>
-                <span class="inline-block px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-bold uppercase tracking-wider text-indigo-700 mb-3">
-                  {project.status === "online" ? "Struttura Online" : "Demo Interattiva"}
-                </span>
-                <h3 class="text-lg font-black text-slate-950 mb-2">{project.title}</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                  {project.description}
-                </p>
-              </div>
-              {project.link && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-500"
-                >
-                  Apri e prova dal vivo &rarr;
-                </a>
-              )}
-            </article>
-          ))}
-        </div>
-      </div>
-
-      <div class="rounded-3xl border border-slate-800 bg-slate-950 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl text-center md:text-left">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-black text-white mb-2">Vuoi più prenotazioni dirette per la tua struttura o ristorante?</h2>
-          <p class="text-sm text-slate-300 mb-3">
-            Analizziamo insieme la tua situazione attuale e vediamo come integrare il booking diretto nel tuo sito.
-          </p>
-          <div class="flex flex-wrap justify-center md:justify-start gap-4 text-xs text-slate-400">
-            <a href="/siti-web-terracina-latina" class="hover:text-white underline">Siti Web Terracina &amp; Latina</a>
-            <a href="/realizzazione-ecommerce" class="hover:text-white underline">Realizzazione E-Commerce</a>
-          </div>
-        </div>
-        <button
-          type="button"
-          onclick="window.dispatchEvent(new Event('open-chat'))"
-          class="shrink-0 w-full md:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-center shadow-xl shadow-indigo-600/25 transition-all cursor-pointer"
-        >
-          Parliamone Senza Impegno
-        </button>
+    {/* Strutture Live e Demo */}
+    <div class="space-y-5">
+      <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
+        Strutture Online &amp; Demo Interattive
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {
+          bookingCases.map((project) => (
+            <Project
+              name={project.name}
+              description={project.description}
+              image={project.image}
+              url={project.url}
+              category={project.category}
+            />
+          ))
+        }
       </div>
     </div>
   </section>

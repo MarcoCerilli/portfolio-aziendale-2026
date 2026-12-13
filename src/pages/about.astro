@@ -1,0 +1,115 @@
+---
+import experiences from "../collections/experiences.json";
+import AboutExperience from "../components/about-experience.astro";
+import PageHeading from "../components/page-heading.astro";
+import Layout from "../layouts/main.astro";
+import { SITE } from "../config/site";
+
+const stack = [
+  "Astro",
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Tailwind CSS",
+  "PHP / WordPress",
+  "Shopify",
+  "Stripe",
+  "PostgreSQL / Neon",
+  "Supabase",
+  "Docker",
+  "Vercel & Cloudflare",
+];
+
+const jsonLd = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+    { "@type": "ListItem", position: 2, name: "Studio", item: `${SITE.url}/about` },
+  ],
+};
+---
+
+<Layout
+  title={`Chi Siamo | ${SITE.brandName} — Terracina, Provincia di Latina e Remoto`}
+  description="M Solutions Web è lo studio digitale con sede a Terracina (LT) specializzato in siti web veloci, portali con CRM, e-commerce e booking diretto senza commissioni."
+  canonicalPath="/about"
+  jsonLd={jsonLd}
+>
+  <section class="relative z-20 max-w-2xl mx-auto my-12 px-6 sm:px-7 lg:px-0">
+    <PageHeading
+      title="Lo Studio — M Solutions Web"
+      description="Progettiamo siti web aziendali, portali con CRM, e-commerce e motori di prenotazione diretta a Terracina, in provincia di Latina e da remoto in tutta Italia."
+    />
+
+    <img
+      src="/assets/images/hero-showcase.jpg"
+      alt="M Solutions Web — Sviluppo Web e Soluzioni Digitali"
+      class="relative z-30 w-full my-10 rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 object-cover"
+    />
+
+    <h2 class="mb-2 text-2xl font-bold text-neutral-900 dark:text-neutral-200">
+      Approccio Diretto &amp; Orientato ai Risultati
+    </h2>
+    <p
+      class="text-sm leading-6 text-neutral-600 dark:text-neutral-400 sm:leading-7 sm:text-base"
+    >
+      Nessun intermediario o account manager: lavori direttamente con il team tecnico che progetta l&apos;architettura e scrive il codice. Seguiamo al massimo 2–3 nuovi clienti al mese per garantire consegne rapide (5–14 giorni), codice 100% proprietario e nessun canone obbligatorio.
+    </p>
+
+    <h2
+      class="mt-8 mb-2 text-2xl font-bold lg:mt-10 dark:text-neutral-200"
+    >
+      Aree di Specializzazione
+    </h2>
+    <div class="pl-8 pr-2 sm:px-5 py-8">
+      {
+        experiences.map((experience) => (
+          <div class="pb-10 border-l border-neutral-200 last:border-l-0 dark:border-neutral-700">
+            <AboutExperience
+              dates={experience.dates}
+              role={experience.role}
+              company={experience.company}
+              description={experience.description}
+              logo={experience.logo}
+            />
+          </div>
+        ))
+      }
+    </div>
+
+    <h2 class="mt-4 mb-3 text-2xl font-bold dark:text-neutral-200">
+      Tecnologie Principali
+    </h2>
+    <div class="flex flex-wrap gap-2 mb-10">
+      {
+        stack.map((tech) => (
+          <span class="px-3 py-1 rounded-full text-xs font-medium border border-dashed border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300">
+            {tech}
+          </span>
+        ))
+      }
+    </div>
+
+    <h2 class="mt-6 mb-2 text-2xl font-bold dark:text-neutral-200">Parliamo del Tuo Progetto</h2>
+    <p
+      class="text-sm leading-6 text-neutral-600 dark:text-neutral-400 sm:leading-7 sm:text-base"
+    >
+      Possiamo incontrarci di persona a Terracina e in provincia di Latina oppure fissare una videochiamata rapida da qualsiasi città d&apos;Italia. Scrivici su{" "}
+      <a
+        href={`https://wa.me/${SITE.whatsappNumber}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-indigo-600 dark:text-indigo-400 underline font-semibold"
+      >
+        WhatsApp ({SITE.phoneDisplay})
+      </a>{" "}
+      oppure invia un&apos;<a
+        href={`mailto:${SITE.email}`}
+        class="text-indigo-600 dark:text-indigo-400 underline font-semibold"
+      >
+        email
+      </a>
+      .
+    </p>
+  </section>
+</Layout>

@@ -1,0 +1,147 @@
+---
+import Footer from "../components/footer.astro";
+import Header from "../components/header.astro";
+import SquareLines from "../components/square-lines.astro";
+import { SITE } from "../config/site";
+
+type JsonLdNode = Record<string, unknown>;
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  jsonLd?: JsonLdNode | JsonLdNode[];
+  noindex?: boolean;
+}
+
+const {
+  title = "Realizzazione Siti Web, E-Commerce & Booking | Terracina, Latina e Remoto — M Solutions Web",
+  description = "Siti web aziendali, e-commerce, portali con CRM e sistemi di prenotazione diretta senza commissioni a Terracina, provincia di Latina e da remoto in tutta Italia.",
+  canonicalPath,
+  ogImage = SITE.ogImage,
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
+const rawPath = canonicalPath ?? Astro.url.pathname;
+const normalizedPath = rawPath === "/" ? "/" : rawPath.replace(/\/+$/, "");
+const canonicalUrl = `${SITE.url}${normalizedPath}`;
+const resolvedOgImage = ogImage.startsWith("http") ? ogImage : `${SITE.url}${ogImage}`;
+
+const baseGraph: JsonLdNode[] = [
+  {
+    "@type": "WebSite",
+    "@id": `${SITE.url}/#website`,
+    url: SITE.url,
+    name: SITE.brandName,
+    inLanguage: "it-IT",
+  },
+  {
+    "@type": "ProfessionalService",
+    "@id": `${SITE.url}/#business`,
+    name: SITE.brandName,
+    url: SITE.url,
+    image: `${SITE.url}${SITE.ogImage}`,
+    telephone: SITE.phoneHref,
+    email: SITE.email,
+    priceRange: "€€",
+    description:
+      "Realizzazione siti web professionali, e-commerce su misura, portali con CRM e sistemi di prenotazione diretta senza commissioni a Terracina, provincia di Latina e da remoto in tutta Italia.",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: SITE.city,
+      addressRegion: SITE.province,
+      addressCountry: SITE.country,
+    },
+    areaServed: SITE.serviceAreas.map((area) => ({
+      "@type": area === "Italia" ? "Country" : "AdministrativeArea",
+      name: area,
+    })),
+  },
+];
+
+const extraNodes = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const graphPayload = {
+  "@context": "https://schema.org",
+  "@graph": [...baseGraph, ...extraNodes],
+};
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE.brandName} />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:image:alt" content={`${SITE.brandName} — Siti Web, E-Commerce e Booking Diretto`} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(graphPayload)} />
+
+    <!-- Used to add dark mode right away, adding here prevents any flicker -->
+    <script is:inline>
+      if (typeof Storage !== "undefined") {
+        if (
+          localStorage.getItem("dark_mode") &&
+          localStorage.getItem("dark_mode") == "true"
+        ) {
+          document.documentElement.classList.add("dark");
+        }
+      }
+    </script>
+
+    <style>
+      .prose img {
+        border-radius: 20px;
+      }
+    </style>
+    <script src="../assets/css/main.css"></script>
+    <Fragment set:html={import.meta.env.HEADER_INJECT} />
+  </head>
+  <body class="antialiased overflow-x-clip bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
+    <SquareLines />
+    <Header />
+    <main class="overflow-x-clip">
+      <slot />
+    </main>
+    <Footer />
+
+    {/* Pulsante WhatsApp Diretto */}
+    <a
+      href={`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent("Ciao, vorrei informazioni per un progetto web con M Solutions Web.")}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contattaci su WhatsApp"
+      class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 inline-flex items-center gap-2 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md px-3 py-2 sm:px-3.5 sm:py-2.5 text-[11px] sm:text-xs font-semibold text-neutral-900 dark:text-white shadow-lg hover:border-indigo-500 transition-all"
+    >
+      <span class="h-2.5 w-2.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true"></span>
+      <span>WhatsApp</span>
+    </a>
+
+    <script src="../assets/js/main.js"></script>
+    <Fragment set:html={import.meta.env.FOOTER_INJECT} />
+  </body>
+</html>

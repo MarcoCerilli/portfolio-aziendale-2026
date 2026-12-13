@@ -1,0 +1,30 @@
+[
+	{
+		"dates": "Terracina & Provincia di Latina • Remoto Italia",
+		"role": "Siti Web Aziendali & SEO Locale",
+		"company": "M Solutions Web",
+		"description": "Architetture web veloci (< 0,8s) progettate per posizionarsi su Google e Google Maps senza canoni mensili obbligatori, con gestione autonoma dei contenuti.",
+		"logo": "/assets/images/logo-icon.png"
+	},
+	{
+		"dates": "Soluzioni B2B & Immobiliari",
+		"role": "Portali Web, Web App & CRM Su Misura",
+		"company": "M Solutions Web",
+		"description": "Sviluppo di portali con ricerca avanzata, aree riservate sicure e gestionali CRM proprietari (come Tornesi Immobiliare e Fides App).",
+		"logo": "/assets/images/logo-icon.png"
+	},
+	{
+		"dates": "Vendita Online B2C & B2B",
+		"role": "E-Commerce ad Alte Prestazioni",
+		"company": "M Solutions Web",
+		"description": "Negozi online su Shopify, WooCommerce o Next.js custom con pagamenti diretti Stripe, gestione magazzino e schede prodotto ottimizzate per Google.",
+		"logo": "/assets/images/logo-icon.png"
+	},
+	{
+		"dates": "Turismo, Ristorazione & Strutture Ricettive",
+		"role": "Booking Diretto 0% Commissioni OTA",
+		"company": "M Solutions Web",
+		"description": "Motori di prenotazione proprietari per B&B, case vacanza, hotel e ristoranti con sincronizzazione iCal (Airbnb/Booking) e risparmio del 15–20% sulle commissioni.",
+		"logo": "/assets/images/logo-icon.png"
+	}
+]

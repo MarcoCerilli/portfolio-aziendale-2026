@@ -1,0 +1,122 @@
+---
+import Button from "../button.astro";
+
+const pillars = [
+  {
+    badge: "Territorio & Italia",
+    title: "Siti Web & Portali CRM",
+    description:
+      "Siti vetrina, landing page ad alta conversione e portali su misura con CRM integrato. Apertura mobile < 0,8s e SEO locale pronta per Google.",
+    points: [
+      "100% tuo, senza canoni mensili",
+      "Pannello semplice per aggiornare in autonomia",
+      "SEO locale Terracina, Latina e nazionale",
+    ],
+    href: "/siti-web-terracina-latina",
+    cta: "Siti Web Terracina & Latina →",
+  },
+  {
+    badge: "Vendita Online",
+    title: "E-Commerce su Misura",
+    description:
+      "Negozi online B2C e B2B realizzati con Shopify, WooCommerce o Next.js custom per ridurre gli abbandoni al carrello e incassare subito.",
+    points: [
+      "Pagamenti Stripe, carte, Apple/Google Pay",
+      "Schede prodotto ottimizzate per Google",
+      "Gestione catalogo, spedizioni e sconti",
+    ],
+    href: "/realizzazione-ecommerce",
+    cta: "Scopri le soluzioni Shop →",
+  },
+  {
+    badge: "0% Commissioni OTA",
+    title: "Booking Hotel & Ristoranti",
+    description:
+      "Motori di prenotazione proprietari per B&B, case vacanza, hotel e ristoranti: sincronizzazione iCal e incasso caparra diretto.",
+    points: [
+      "Risparmi il 15–20% rispetto ai portali",
+      "Sync iCal Airbnb, Booking.com e VRBO",
+      "Prenotazione tavoli H24 e menù QR",
+    ],
+    href: "/booking-hotel-ristoranti",
+    cta: "Elimina le commissioni →",
+  },
+];
+
+const steps = [
+  { num: "01", title: "Analisi Gratuita", text: "Incontro in provincia di Latina o call online da 15 minuti per definire obiettivi e preventivo chiaro." },
+  { num: "02", title: "Anteprima in 5–14 Giorni", text: "Segui lo sviluppo su un link privato e approvi ogni pagina da smartphone e desktop." },
+  { num: "03", title: "Lancio su Google", text: "Pubblicazione, configurazione SEO/Search Console e piena autonomia senza vincoli." },
+];
+---
+
+<section class="max-w-4xl mx-auto px-6 sm:px-7 lg:px-0 space-y-10">
+  <div>
+    <h2
+      class="text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-neutral-900 dark:text-neutral-100"
+    >
+      Soluzioni per la Tua Attività
+    </h2>
+    <p class="mt-2 text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
+      Tre percorsi concreti per trasformare le ricerche su Google in richieste, vendite e prenotazioni dirette.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    {
+      pillars.map((item) => (
+        <article class="relative p-6 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-950 flex flex-col justify-between hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-full border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 mb-3">
+              {item.badge}
+            </span>
+            <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100 mb-2">
+              {item.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
+              {item.description}
+            </p>
+            <ul class="space-y-1.5 text-xs text-neutral-700 dark:text-neutral-300 mb-5">
+              {item.points.map((pt) => (
+                <li class="flex items-start gap-2">
+                  <span class="text-indigo-600 dark:text-indigo-400 font-bold" aria-hidden="true">✓</span>
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <a
+            href={item.href}
+            class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline pt-3 border-t border-dashed border-neutral-200 dark:border-neutral-800"
+          >
+            {item.cta}
+          </a>
+        </article>
+      ))
+    }
+  </div>
+
+  {/* Metodo in 3 Step */}
+  <div class="p-6 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-neutral-50/70 dark:bg-neutral-900/40">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      {
+        steps.map((s) => (
+          <div>
+            <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 tracking-widest">
+              STEP {s.num}
+            </span>
+            <h3 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 mt-1 mb-1">
+              {s.title}
+            </h3>
+            <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              {s.text}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+    <div class="pt-2">
+      <Button text="Vedi tutti i dettagli delle soluzioni" link="/servizi" />
+    </div>
+  </div>
+</section>

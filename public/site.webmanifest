@@ -1,5 +1,5 @@
 {
-  "name": "Marco Cerilli | M Solutions Web",
+  "name": "M Solutions Web",
   "short_name": "M Solutions",
   "icons": [
     {
@@ -15,7 +15,7 @@
       "purpose": "any maskable"
     }
   ],
-  "theme_color": "#09090b",
-  "background_color": "#09090b",
+  "theme_color": "#4f46e5",
+  "background_color": "#ffffff",
   "display": "standalone"
 }

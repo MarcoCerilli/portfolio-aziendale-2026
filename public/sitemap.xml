@@ -6,27 +6,67 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.marcocerilli.it/siti-web-terracina-latina/</loc>
+    <loc>https://www.marcocerilli.it/projects</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.marcocerilli.it/servizi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.marcocerilli.it/realizzazione-ecommerce/</loc>
+    <loc>https://www.marcocerilli.it/siti-web-terracina-latina</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.marcocerilli.it/booking-hotel-ristoranti/</loc>
+    <loc>https://www.marcocerilli.it/realizzazione-ecommerce</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.marcocerilli.it/privacy-policy/</loc>
+    <loc>https://www.marcocerilli.it/booking-hotel-ristoranti</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.marcocerilli.it/posts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.marcocerilli.it/about</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.marcocerilli.it/post/siti-web-terracina-latina-guida-google</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.marcocerilli.it/post/booking-diretto-zero-commissioni-hotel-bb</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.marcocerilli.it/post/ecommerce-shopify-woocommerce-custom</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.marcocerilli.it/post/portali-crm-su-misura-aziende</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.marcocerilli.it/privacy-policy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.marcocerilli.it/cookie-policy/</loc>
+    <loc>https://www.marcocerilli.it/cookie-policy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

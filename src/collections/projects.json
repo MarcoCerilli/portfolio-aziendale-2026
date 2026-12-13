@@ -1,0 +1,114 @@
+[
+	{
+		"name": "Tornesi Immobiliare — Portale & CRM",
+		"description": "Portale immobiliare completo a Terracina con ricerca avanzata degli annunci e CRM proprietario integrato per gestire clienti, immobili, trattative e appuntamenti in un unico gestionale.",
+		"image": "/assets/images/projects/tornesi-immobiliare.webp",
+		"url": "https://www.tornesiimmobiliare.it",
+		"category": "Sistemi & App Su Misura",
+		"tags": ["Portale Immobiliare", "CRM Su Misura", "SEO Locale", "Next.js"]
+	},
+	{
+		"name": "Fides Servizi Online — Landing Page",
+		"description": "Landing page ad alta conversione con modulo di qualificazione, percorso guidato, FAQ e ottimizzazione SEO locale su Terracina, Latina e provincia.",
+		"image": "/assets/images/projects/fides.webp",
+		"url": "https://www.fidesservizionline.it",
+		"category": "Landing Page Custom",
+		"tags": ["Astro", "Landing Page", "SEO Locale", "Terracina"]
+	},
+	{
+		"name": "Fides Servizi Online — Web App",
+		"description": "Web application dedicata alla gestione operativa dei servizi e delle pratiche online con area riservata, flussi guidati e interfaccia veloce da desktop e mobile.",
+		"image": "/assets/images/projects/fides-app.webp",
+		"url": "https://app.fidesservizionline.it",
+		"category": "Sistemi & App Su Misura",
+		"tags": ["Web App", "Area Riservata", "Gestionale", "Cloud"]
+	},
+	{
+		"name": "Ermannotech Headless E-commerce",
+		"description": "Negozio online ultra-veloce progettato per massimizzare le vendite. Caricamenti istantanei e un'esperienza d'acquisto fluida che azzera gli abbandoni del carrello.",
+		"image": "/assets/images/projects/ermannotech.webp",
+		"url": "https://ermannotech.com",
+		"category": "E-commerce Pro",
+		"tags": ["Next.js", "Shopify", "TypeScript", "Tailwind CSS", "Vercel"]
+	},
+	{
+		"name": "Big Mama Terracina",
+		"description": "Sito hospitality a Terracina con sistema di prenotazione diretto proprietario. Zero commissioni alle OTA, sincronizzazione iCal automatica e pagamenti diretti via Stripe.",
+		"image": "/assets/images/projects/bigmama.webp",
+		"url": "https://bigmamaterracina.it",
+		"category": "Booking Engine",
+		"tags": ["Next.js", "Tailwind CSS", "iCal Sync", "Stripe"]
+	},
+	{
+		"name": "Casa Vacanze Porta Maggio",
+		"description": "Sito per casa vacanze con booking engine custom. Gestione delle disponibilità in tempo reale tramite sincronizzazione iCal, notifiche e pagamenti diretti.",
+		"image": "/assets/images/projects/porta-maggio.webp",
+		"url": "https://portamaggioterracina.it",
+		"category": "Booking Engine",
+		"tags": ["Next.js", "Tailwind CSS", "iCal Sync", "Stripe"]
+	},
+	{
+		"name": "La Casetta nelle Mura",
+		"description": "Sito hospitality a Terracina sviluppato in Astro. Ottimizzazione SEO per il posizionamento turistico e sistema di contatto diretto. Performance 100/100 su PageSpeed.",
+		"image": "/assets/images/projects/lacasetta.webp",
+		"url": "https://lacasettanellemura.it",
+		"category": "Sito Vetrina Pro",
+		"tags": ["Astro", "Tailwind CSS", "SEO", "Hospitality"]
+	},
+	{
+		"name": "Vivaio Paola Bartoli",
+		"description": "Identità digitale per un vivaio d'eccellenza a Terracina. Catalogo dinamico e assistente virtuale intelligente che aiuta i clienti a scegliere le piante perfette.",
+		"image": "/assets/images/projects/vivaio.webp",
+		"url": "https://vivaiopaolabartoliterracina.it",
+		"category": "Sito Vetrina Pro",
+		"tags": ["Next.js", "Prisma", "Groq AI", "Terracina"]
+	},
+	{
+		"name": "Il Quinto Polo Srls",
+		"description": "Piattaforma B2B personalizzata per l'ingrosso. Semplifica gli ordini dei rivenditori con listini riservati e integrazione diretta per ordini via WhatsApp.",
+		"image": "/assets/images/projects/quintopolo.webp",
+		"url": "https://ilquintopolosrls.it",
+		"category": "E-commerce Pro",
+		"tags": ["WordPress", "ACF Pro", "B2B E-commerce", "WhatsApp API"]
+	},
+	{
+		"name": "Lazio Vela",
+		"description": "Piattaforma su misura con area riservata sicura per circolo velico. Progettata per prestazioni estreme e un'esperienza utente fluida e professionale.",
+		"image": "/assets/images/projects/laziovela.webp",
+		"url": "https://laziovela.it",
+		"category": "Sito Vetrina Pro",
+		"tags": ["Astro", "Next.js", "TypeScript", "Tailwind", "Vercel"]
+	},
+	{
+		"name": "Studio Legale Fusco",
+		"description": "Sito istituzionale che trasmette massima autorevolezza e fiducia. Ottimizzato per posizionare lo studio legale su Google e attirare nuovi clienti qualificati.",
+		"image": "/assets/images/projects/avvocato.webp",
+		"url": "https://www.avvocatoannafusco.it",
+		"category": "Sito Vetrina Pro",
+		"tags": ["Next.js", "Tailwind", "Framer Motion", "TypeScript"]
+	},
+	{
+		"name": "Mave Arredamenti",
+		"description": "Vetrina digitale immersiva che esalta i prodotti d'arredo. Navigazione fulminea e design studiato per guidare il visitatore verso la richiesta di preventivo.",
+		"image": "/assets/images/projects/mave.webp",
+		"url": "https://mavearredamenti.it",
+		"category": "Sito Vetrina Pro",
+		"tags": ["Next.js", "Tailwind", "Framer Motion"]
+	},
+	{
+		"name": "Zecchi MultiServizi",
+		"description": "Landing page ad alta conversione progettata per generare contatti (lead generation). Design pulito e struttura persuasiva che trasforma i clic in richieste.",
+		"image": "/assets/images/projects/zecchi.webp",
+		"url": "https://zecchimultiservizi.it",
+		"category": "Landing Page Custom",
+		"tags": ["Next.js", "Firebase", "TypeScript", "Shadcn UI"]
+	},
+	{
+		"name": "LI Costruzioni",
+		"description": "Sito aziendale elegante per il settore edile. Mette in risalto i cantieri e la qualità del lavoro per attirare committenti alto-spendenti e nuovi progetti.",
+		"image": "/assets/images/projects/li-costruzioni.webp",
+		"url": "https://li-costruzionisrl.it",
+		"category": "Sito Vetrina Pro",
+		"tags": ["Next.js", "Tailwind CSS", "TypeScript", "Framer Motion"]
+	}
+]

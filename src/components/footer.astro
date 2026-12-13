@@ -1,0 +1,99 @@
+---
+import Logo from "../components/logo.astro";
+import { SITE } from "../config/site";
+---
+
+<footer
+  class="text-neutral-700 bg-white border-t border-dashed sm:mt-20 dark:bg-neutral-950 border-neutral-200 dark:border-neutral-800 dark:text-neutral-300"
+>
+  <div class="max-w-5xl mx-auto px-6 pt-10 pb-20 sm:py-10 space-y-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      {/* Brand & Area Operativa */}
+      <div class="space-y-3 sm:col-span-2 lg:col-span-1">
+        <Logo />
+        <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+          Siti web aziendali, e-commerce, portali con CRM e booking diretto senza commissioni.
+        </p>
+        <p class="text-xs font-semibold text-neutral-900 dark:text-neutral-200">
+          {SITE.city} ({SITE.province}) • Provincia di Latina • Remoto Italia
+        </p>
+      </div>
+
+      {/* Navigazione */}
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-neutral-100 mb-3">
+          Esplora
+        </h3>
+        <ul class="space-y-2 text-xs text-neutral-600 dark:text-neutral-400">
+          <li><a href="/" class="hover:text-indigo-600 dark:hover:text-indigo-400">Home</a></li>
+          <li><a href="/projects" class="hover:text-indigo-600 dark:hover:text-indigo-400">Progetti &amp; Demo</a></li>
+          <li><a href="/servizi" class="hover:text-indigo-600 dark:hover:text-indigo-400">Soluzioni &amp; Metodo</a></li>
+          <li><a href="/posts" class="hover:text-indigo-600 dark:hover:text-indigo-400">Guide SEO</a></li>
+          <li><a href="/about" class="hover:text-indigo-600 dark:hover:text-indigo-400">Studio</a></li>
+        </ul>
+      </div>
+
+      {/* Pagine SEO Dedicate */}
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-neutral-100 mb-3">
+          Servizi Dedicati
+        </h3>
+        <ul class="space-y-2 text-xs text-neutral-600 dark:text-neutral-400">
+          <li>
+            <a href="/siti-web-terracina-latina" class="hover:text-indigo-600 dark:hover:text-indigo-400">
+              Siti Web Terracina &amp; Latina
+            </a>
+          </li>
+          <li>
+            <a href="/realizzazione-ecommerce" class="hover:text-indigo-600 dark:hover:text-indigo-400">
+              Realizzazione E-Commerce
+            </a>
+          </li>
+          <li>
+            <a href="/booking-hotel-ristoranti" class="hover:text-indigo-600 dark:hover:text-indigo-400">
+              Booking Hotel &amp; Ristoranti
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      {/* Contatti & Legale */}
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-neutral-100 mb-3">
+          Contatti &amp; Legale
+        </h3>
+        <ul class="space-y-2 text-xs text-neutral-600 dark:text-neutral-400">
+          <li>
+            <a
+              href={`https://wa.me/${SITE.whatsappNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-indigo-600 dark:hover:text-indigo-400"
+            >
+              WhatsApp: {SITE.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${SITE.email}`} class="hover:text-indigo-600 dark:hover:text-indigo-400">
+              {SITE.email}
+            </a>
+          </li>
+          <li class="pt-1 flex items-center gap-2">
+            <a href="/privacy-policy" class="hover:text-indigo-600 dark:hover:text-indigo-400">Privacy</a>
+            <span aria-hidden="true">•</span>
+            <a href="/cookie-policy" class="hover:text-indigo-600 dark:hover:text-indigo-400">Cookie</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 border-t border-dashed border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400 text-center sm:text-left">
+      <p>
+        © {new Date().getFullYear()} {SITE.brandName} di {SITE.ownerName}. Tutti i diritti riservati.
+      </p>
+      <p>
+        P. IVA {SITE.vatNumber} • {SITE.city} ({SITE.province})
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,40 +1,46 @@
 ---
-import Layout from "@/layouts/Layout.astro";
+import Layout from "../layouts/main.astro";
+import { SITE } from "../config/site";
 ---
 
 <Layout
-  title="Cookie Policy | M Solutions Web"
+  title={`Cookie Policy | ${SITE.brandName}`}
   description="Informativa sull'utilizzo dei cookie tecnici e preferenze di navigazione su M Solutions Web."
+  canonicalPath="/cookie-policy"
 >
-  <div class="max-w-3xl mx-auto px-6 pt-32 pb-24 text-slate-700 space-y-6">
-    <h1 class="text-3xl sm:text-4xl font-black text-slate-950">Cookie Policy</h1>
-    <p class="text-sm text-slate-500">Ultimo aggiornamento: Novembre 2026</p>
+  <section class="max-w-3xl mx-auto px-6 sm:px-7 py-16 text-neutral-700 dark:text-neutral-300 space-y-6">
+    <h1 class="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-neutral-100">Cookie Policy</h1>
+    <p class="text-sm text-neutral-500 dark:text-neutral-400">Ultimo aggiornamento: Dicembre 2026</p>
 
-    <section class="space-y-3">
-      <h2 class="text-xl font-bold text-slate-950">1. Cosa sono i cookie</h2>
-      <p>
-        I cookie sono piccoli file di testo memorizzati dal browser sul dispositivo dell&apos;utente per garantire il corretto funzionamento del sito e ricordare le preferenze espresse (ad esempio la scelta sul banner cookie salvata in <code>localStorage</code>).
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">1. Cosa sono i cookie</h2>
+      <p class="text-sm sm:text-base leading-relaxed">
+        I cookie e l&apos;archiviazione locale del browser consentono di garantire il corretto funzionamento del sito e ricordare le preferenze espresse dall&apos;utente (ad esempio il tema chiaro/scuro salvato in <code>localStorage</code>).
       </p>
     </section>
 
-    <section class="space-y-3">
-      <h2 class="text-xl font-bold text-slate-950">2. Tipologie utilizzate</h2>
-      <ul class="list-disc pl-6 space-y-2">
-        <li><strong>Cookie e archiviazione tecnica essenziale</strong>: necessari per memorizzare la preferenza sul banner informativo e garantire la corretta visualizzazione delle pagine.</li>
-        <li><strong>Nessuna profilazione pubblicitaria</strong>: questo sito non installa cookie di profilazione commerciale di terze parti senza consenso esplicito.</li>
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">2. Tipologie utilizzate</h2>
+      <ul class="list-disc pl-6 space-y-2 text-sm sm:text-base">
+        <li>
+          <strong>Archiviazione tecnica essenziale</strong>: necessaria per memorizzare le preferenze di visualizzazione del sito.
+        </li>
+        <li>
+          <strong>Nessuna profilazione pubblicitaria</strong>: questo sito non installa cookie di profilazione commerciale di terze parti.
+        </li>
       </ul>
     </section>
 
-    <section class="space-y-3">
-      <h2 class="text-xl font-bold text-slate-950">3. Gestione delle preferenze</h2>
-      <p>
-        Puoi modificare o cancellare i cookie in qualsiasi momento dalle impostazioni del tuo browser oppure contattare il titolare all&apos;indirizzo{" "}
-        <a href="mailto:cerillimarco15@gmail.com" class="text-indigo-600 hover:text-indigo-500 underline">cerillimarco15@gmail.com</a>.
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">3. Gestione delle preferenze</h2>
+      <p class="text-sm sm:text-base leading-relaxed">
+        Puoi modificare o cancellare i dati di navigazione in qualsiasi momento dalle impostazioni del browser oppure contattare il titolare all&apos;indirizzo{" "}
+        <a href={`mailto:${SITE.email}`} class="text-indigo-600 dark:text-indigo-400 underline">{SITE.email}</a>.
       </p>
     </section>
 
     <div class="pt-4">
-      <a href="/" class="text-sm font-semibold text-indigo-600 hover:text-indigo-500 hover:underline">&larr; Torna alla Home</a>
+      <a href="/" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">&larr; Torna alla Home</a>
     </div>
-  </div>
+  </section>
 </Layout>

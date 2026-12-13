@@ -1,0 +1,82 @@
+[
+	{
+		"name": "Aura Osteria Contemporanea",
+		"description": "Demo per ristoranti e locali con menù digitale per smartphone, allergeni chiari e sistema di prenotazione tavoli diretta senza commissioni esterne.",
+		"image": "/assets/images/projects/demo-aura.webp",
+		"url": "https://demo-aura-osteria.onrender.com/",
+		"category": "Booking Engine",
+		"tags": ["Prenotazione Tavoli Diretta", "Menù Digitale", "Zero Commissioni"]
+	},
+	{
+		"name": "Villa Seraphina Resort & SPA",
+		"description": "Demo per hotel, B&B e resort con prenotazione diretta delle camere, selezione date check-in/out e zero commissioni ai portali.",
+		"image": "/assets/images/projects/demo-villa-seraphina.webp",
+		"url": "https://demo-villa-seraphina-hotel.onrender.com/",
+		"category": "Booking Engine",
+		"tags": ["Prenotazioni Senza Portali", "Verifica Camere", "Pagamenti Sicuri"]
+	},
+	{
+		"name": "Dimora Prestige Real Estate",
+		"description": "Demo per agenzie immobiliari con ricerca annunci avanzata, mappa interattiva, calcolatore rata mutuo e modulo valutazione immobile.",
+		"image": "/assets/images/projects/demo-dimora-immobiliare.webp",
+		"url": "https://demo-tornesi-immobiliare.onrender.com/",
+		"category": "Sito Vetrina Pro",
+		"tags": ["Ricerca Immobili", "Mappa Interattiva", "Calcolo Mutuo"]
+	},
+	{
+		"name": "Montecarlo Specialty Coffee",
+		"description": "Negozio online demo per vendere prodotti fisici: carrello immediato, soglia spedizione gratuita, coupon sconto e pagamenti con carta.",
+		"image": "/assets/images/projects/demo-montecarlo-coffee.webp",
+		"url": "https://demo-montecarlo-coffee.onrender.com/",
+		"category": "E-commerce Pro",
+		"tags": ["Carrello Immediato", "Stripe", "Codici Sconto"]
+	},
+	{
+		"name": "ScaleFlow — Pagina di Vendita B2B",
+		"description": "Landing page ad alta conversione per aziende e servizi con simulatore di guadagno e modulo rapido per contatti commerciali qualificati.",
+		"image": "/assets/images/projects/demo-scaleflow.webp",
+		"url": "https://demo-scaleflow-landing.onrender.com/",
+		"category": "Landing Page Custom",
+		"tags": ["Alta Conversione", "Simulatore ROI", "Lead Generation"]
+	},
+	{
+		"name": "QuickQuote — Calcolatore Preventivi",
+		"description": "Configuratore interattivo per calcolare preventivi all'istante: il cliente sceglie le opzioni, visualizza il prezzo e scarica il PDF.",
+		"image": "/assets/images/projects/demo-quickquote.webp",
+		"url": "https://demo-quickquote-app.onrender.com/",
+		"category": "Sistemi & App Su Misura",
+		"tags": ["Calcolo Automatico", "Export PDF", "Richieste H24"]
+	},
+	{
+		"name": "M Solutions Web — Gestionale Demo",
+		"description": "Gestionale modulare con CRM & Lead, preventivi e fatture, magazzino WMS, commesse e avanzamento lavori.",
+		"image": "/assets/images/projects/demo-gestionale.webp",
+		"url": "https://m-solutions-web-gestionale-demo.onrender.com",
+		"category": "Sistemi & App Su Misura",
+		"tags": ["CRM & Lead", "Preventivi & Fatture", "Magazzino WMS"]
+	},
+	{
+		"name": "Studio Fotografico d'Autore",
+		"description": "Vetrina elegante per fotografi e studi creativi con galleria fotografica, slideshow interattivo, video portfolio e modulo contatti.",
+		"image": "/assets/images/projects/demo-fotografo.webp",
+		"url": "https://fotografo-hqml.onrender.com",
+		"category": "Sito Vetrina Pro",
+		"tags": ["Galleria HD", "Slideshow", "Video Portfolio"]
+	},
+	{
+		"name": "SleepScape — Ambient Generator",
+		"description": "Applicazione web immersiva con scenari sonori personalizzabili, mixer audio, timer e salvataggio ambienti preferiti.",
+		"image": "/assets/images/projects/demo-sleepscape.webp",
+		"url": "https://sleepscape.onrender.com",
+		"category": "Sistemi & App Su Misura",
+		"tags": ["Web App", "Mixer Audio", "Design Immersivo"]
+	},
+	{
+		"name": "Moda & Co.",
+		"description": "Demo e-commerce Next.js per atelier di moda: collezioni Donna e Uomo, catalogo capi e pannello gestione admin.",
+		"image": "/assets/images/projects/moda-co.webp",
+		"url": "https://e-commerce-abbigliamento.onrender.com/",
+		"category": "E-commerce Pro",
+		"tags": ["Next.js", "Catalogo Moda", "Pannello Admin"]
+	}
+]

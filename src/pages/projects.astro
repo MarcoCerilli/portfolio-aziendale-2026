@@ -1,0 +1,141 @@
+---
+import projects from "../collections/projects.json";
+import demos from "../collections/demos.json";
+import PageHeading from "../components/page-heading.astro";
+import Project from "../components/project.astro";
+import Separator from "../components/home/separator.astro";
+import Layout from "../layouts/main.astro";
+import { SITE } from "../config/site";
+
+const categories = ["Tutti", ...Array.from(new Set(projects.map((p) => p.category)))];
+const getCount = (cat: string) =>
+  cat === "Tutti" ? projects.length : projects.filter((p) => p.category === cat).length;
+
+const jsonLd = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+    { "@type": "ListItem", position: 2, name: "Progetti e Demo", item: `${SITE.url}/projects` },
+  ],
+};
+---
+
+<Layout
+  title={`Progetti Realizzati & Demo Live | ${SITE.brandName}`}
+  description="Portfolio completo dei siti web, e-commerce, portali con CRM e sistemi di booking realizzati da M Solutions Web a Terracina, provincia di Latina e in tutta Italia, insieme alle demo interattive."
+  canonicalPath="/projects"
+  jsonLd={jsonLd}
+>
+  <section class="relative z-20 max-w-4xl mx-auto my-12 px-6 sm:px-7 lg:px-0">
+    <PageHeading
+      title="Progetti Realizzati"
+      description="Una raccolta dei siti aziendali, portali con CRM, e-commerce e piattaforme di prenotazione diretta già online per attività del territorio pontino e nazionali."
+    />
+
+    {/* Filtri Categoria con conteggio */}
+    <div class="mt-8 flex items-center gap-2 overflow-x-auto pb-2 sm:flex-wrap" role="tablist" aria-label="Filtra progetti per categoria">
+      {
+        categories.map((cat, idx) => (
+          <button
+            type="button"
+            data-filter={cat}
+            aria-pressed={idx === 0 ? "true" : "false"}
+            class={`filter-btn whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-dashed transition-colors cursor-pointer ${
+              idx === 0
+                ? "bg-indigo-600 text-white border-indigo-600"
+                : "bg-white dark:bg-neutral-950 text-neutral-700 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700 hover:border-indigo-500"
+            }`}
+          >
+            {cat} ({getCount(cat)})
+          </button>
+        ))
+      }
+    </div>
+
+    <div
+      id="projectsGrid"
+      class="z-30 grid items-stretch w-full grid-cols-1 my-8 gap-6 sm:grid-cols-2 md:grid-cols-3"
+    >
+      {
+        projects.map((project) => (
+          <div class="project-item" data-category={project.category}>
+            <Project
+              name={project.name}
+              description={project.description}
+              image={project.image}
+              url={project.url}
+              category={project.category}
+            />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <Separator text="Demo interattive live" />
+
+  <section id="demo" class="relative z-20 max-w-4xl mx-auto my-12 px-6 sm:px-7 lg:px-0">
+    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+      Demo Live Pronte da Personalizzare
+    </h2>
+    <p class="mt-2 mb-8 text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
+      Motori già collaudati per ristoranti, boutique hotel, agenzie immobiliari, e-commerce e gestionali pronti per essere adattati al tuo brand.
+    </p>
+
+    <div class="grid items-stretch w-full grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
+      {
+        demos.map((demo) => (
+          <Project
+            name={demo.name}
+            description={demo.description}
+            image={demo.image}
+            url={demo.url}
+            category={demo.category}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <script is:inline>
+    document.addEventListener("DOMContentLoaded", () => {
+      const buttons = document.querySelectorAll(".filter-btn");
+      const items = document.querySelectorAll(".project-item");
+      const activeClasses = ["bg-indigo-600", "text-white", "border-indigo-600"];
+      const inactiveClasses = [
+        "bg-white",
+        "dark:bg-neutral-950",
+        "text-neutral-700",
+        "dark:text-neutral-300",
+        "border-neutral-300",
+        "dark:border-neutral-700",
+      ];
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const selected = btn.getAttribute("data-filter");
+          buttons.forEach((b) => {
+            const isCurrent = b === btn;
+            b.setAttribute("aria-pressed", isCurrent ? "true" : "false");
+            if (isCurrent) {
+              b.classList.add(...activeClasses);
+              b.classList.remove(...inactiveClasses);
+            } else {
+              b.classList.remove(...activeClasses);
+              b.classList.add(...inactiveClasses);
+            }
+          });
+
+          items.forEach((item) => {
+            const cat = item.getAttribute("data-category");
+            if (selected === "Tutti" || cat === selected) {
+              item.classList.remove("hidden");
+            } else {
+              item.classList.add("hidden");
+            }
+          });
+        });
+      });
+    });
+  </script>
+</Layout>

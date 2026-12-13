@@ -1,41 +1,46 @@
 ---
-import Layout from "@/layouts/Layout.astro";
+import Layout from "../layouts/main.astro";
+import { SITE } from "../config/site";
 ---
 
 <Layout
-  title="Privacy Policy | M Solutions Web"
+  title={`Privacy Policy | ${SITE.brandName}`}
   description="Informativa sul trattamento dei dati personali ai sensi del Regolamento UE 2016/679 (GDPR)."
+  canonicalPath="/privacy-policy"
 >
-  <div class="max-w-3xl mx-auto px-6 pt-32 pb-24 text-slate-700 space-y-6">
-    <h1 class="text-3xl sm:text-4xl font-black text-slate-950">Privacy Policy</h1>
-    <p class="text-sm text-slate-500">Informativa ai sensi dell&apos;art. 13 del Regolamento (UE) 2016/679 (GDPR)</p>
+  <section class="max-w-3xl mx-auto px-6 sm:px-7 py-16 text-neutral-700 dark:text-neutral-300 space-y-6">
+    <h1 class="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-neutral-100">Privacy Policy</h1>
+    <p class="text-sm text-neutral-500 dark:text-neutral-400">
+      Informativa ai sensi dell&apos;art. 13 del Regolamento (UE) 2016/679 (GDPR)
+    </p>
 
-    <section class="space-y-3">
-      <h2 class="text-xl font-bold text-slate-950">1. Titolare del trattamento</h2>
-      <p>
-        Marco Cerilli — Email:{" "}
-        <a href="mailto:cerillimarco15@gmail.com" class="text-indigo-600 hover:text-indigo-500 underline">cerillimarco15@gmail.com</a>{" "}
-        — Tel: <a href="tel:+393804291043" class="text-indigo-600 hover:text-indigo-500 underline">+39 380 429 1043</a>.
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">1. Titolare del trattamento</h2>
+      <p class="text-sm sm:text-base leading-relaxed">
+        {SITE.ownerName} ({SITE.brandName}) — Email:{" "}
+        <a href={`mailto:${SITE.email}`} class="text-indigo-600 dark:text-indigo-400 underline">{SITE.email}</a>{" "}
+        — Tel:{" "}
+        <a href={`tel:${SITE.phoneHref}`} class="text-indigo-600 dark:text-indigo-400 underline">{SITE.phoneDisplay}</a>.
       </p>
     </section>
 
-    <section class="space-y-3">
-      <h2 class="text-xl font-bold text-slate-950">2. Dati trattati e finalità</h2>
-      <p>
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">2. Dati trattati e finalità</h2>
+      <p class="text-sm sm:text-base leading-relaxed">
         I dati eventualmente trasmessi volontariamente dall&apos;utente tramite email, telefono o WhatsApp sono utilizzati esclusivamente per rispondere alle richieste di informazioni o preventivi e non vengono ceduti a terzi.
       </p>
     </section>
 
-    <section class="space-y-3">
-      <h2 class="text-xl font-bold text-slate-950">3. Diritti dell&apos;interessato</h2>
-      <p>
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">3. Diritti dell&apos;interessato</h2>
+      <p class="text-sm sm:text-base leading-relaxed">
         L&apos;utente può richiedere in qualsiasi momento l&apos;accesso, la rettifica o la cancellazione dei propri dati scrivendo a{" "}
-        <a href="mailto:cerillimarco15@gmail.com" class="text-indigo-600 hover:text-indigo-500 underline">cerillimarco15@gmail.com</a>.
+        <a href={`mailto:${SITE.email}`} class="text-indigo-600 dark:text-indigo-400 underline">{SITE.email}</a>.
       </p>
     </section>
 
     <div class="pt-4">
-      <a href="/" class="text-sm font-semibold text-indigo-600 hover:text-indigo-500 hover:underline">&larr; Torna alla Home</a>
+      <a href="/" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">&larr; Torna alla Home</a>
     </div>
-  </div>
+  </section>
 </Layout>

@@ -14,9 +14,8 @@ export const SITE = {
   phoneDisplay: "+39 380 429 1043",
   phoneHref: "+393804291043",
   whatsappNumber: "393804291043",
-  // Futuro indirizzo professionale: info@msolutionsweb.it
   email: "cerillimarco15@gmail.com",
-  ogImage: "/images/og-image.jpg",
+  ogImage: "/assets/images/og-image.jpg",
   city: "Terracina",
   province: "LT",
   region: "Lazio",
