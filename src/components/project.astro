@@ -5,9 +5,10 @@ interface Props {
   url?: string;
   image: string;
   category?: string;
+  eager?: boolean;
 }
 
-const { name, description, url, image, category } = Astro.props;
+const { name, description, url, image, category, eager = false } = Astro.props;
 const hasUrl = Boolean(url && url.trim().length > 0);
 ---
 
@@ -17,7 +18,7 @@ const hasUrl = Boolean(url && url.trim().length > 0);
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      class="relative flex flex-col items-stretch duration-300 ease-out p-4 sm:p-3 group rounded-2xl"
+      class="relative flex flex-col items-stretch h-full duration-300 ease-out p-3 sm:p-3.5 group rounded-2xl"
     >
       <span
         class="absolute inset-0 z-20 block w-full h-full duration-300 ease-out bg-transparent border border-transparent border-dashed group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:border group-hover:border-indigo-400 dark:group-hover:border-indigo-500 group-hover:border-dashed rounded-2xl group-hover:bg-white dark:group-hover:bg-neutral-950"
@@ -26,17 +27,20 @@ const hasUrl = Boolean(url && url.trim().length > 0);
         class="absolute inset-0 z-10 block w-full h-full duration-300 ease-out border border-dashed rounded-2xl border-neutral-300 dark:border-neutral-600 group-hover:translate-x-1 group-hover:translate-y-1"
       ></span>
       <span
-        class="relative z-30 block duration-300 ease-out group-hover:-translate-x-1 group-hover:-translate-y-1"
+        class="relative z-30 flex flex-col h-full duration-300 ease-out group-hover:-translate-x-1 group-hover:-translate-y-1"
       >
-        <span class="block w-full overflow-hidden rounded-lg bg-neutral-100 dark:bg-neutral-900">
+        <span class="block w-full overflow-hidden rounded-xl border border-neutral-200/80 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900">
           <img
             src={image}
             alt={`Anteprima ${name}`}
-            loading="lazy"
-            class="w-full h-auto rounded-lg aspect-[16/10] object-cover object-top"
+            width="1280"
+            height="720"
+            loading={eager ? "eager" : "lazy"}
+            decoding="async"
+            class="w-full h-full aspect-video object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         </span>
-        <span class="block w-full px-1 mt-4 mb-1 sm:mt-3">
+        <span class="block w-full px-1 mt-3.5 mb-1">
           {category && (
             <span class="inline-block mb-1.5 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-full border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">
               {category}
@@ -85,16 +89,19 @@ const hasUrl = Boolean(url && url.trim().length > 0);
       </span>
     </a>
   ) : (
-    <div class="relative flex flex-col items-stretch p-4 sm:p-3 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-950">
-      <div class="block w-full overflow-hidden rounded-lg bg-neutral-100 dark:bg-neutral-900">
+    <div class="relative flex flex-col items-stretch h-full p-3 sm:p-3.5 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-950">
+      <div class="block w-full overflow-hidden rounded-xl border border-neutral-200/80 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900">
         <img
           src={image}
           alt={`Anteprima ${name}`}
-          loading="lazy"
-          class="w-full h-auto rounded-lg aspect-[16/10] object-cover object-top"
+          width="1280"
+          height="720"
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+          class="w-full h-full aspect-video object-cover object-top"
         />
       </div>
-      <div class="block w-full px-1 mt-4 mb-1 sm:mt-3">
+      <div class="block w-full px-1 mt-3.5 mb-1">
         {category && (
           <span class="inline-block mb-1.5 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-full border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">
             {category}

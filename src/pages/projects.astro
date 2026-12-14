@@ -26,7 +26,7 @@ const jsonLd = {
   canonicalPath="/projects"
   jsonLd={jsonLd}
 >
-  <section class="relative z-20 max-w-4xl mx-auto my-12 px-6 sm:px-7 lg:px-0">
+  <section class="relative z-20 max-w-5xl mx-auto my-12 px-6 sm:px-7 xl:px-0">
     <PageHeading
       title="Progetti Realizzati"
       description="Una raccolta dei siti aziendali, portali con CRM, e-commerce e piattaforme di prenotazione diretta già online per attività del territorio pontino e nazionali."
@@ -54,10 +54,10 @@ const jsonLd = {
 
     <div
       id="projectsGrid"
-      class="z-30 grid items-stretch w-full grid-cols-1 my-8 gap-6 sm:grid-cols-2 md:grid-cols-3"
+      class="z-30 grid items-stretch w-full grid-cols-1 my-8 gap-6 lg:gap-7 sm:grid-cols-2"
     >
       {
-        projects.map((project) => (
+        projects.map((project, idx) => (
           <div class="project-item" data-category={project.category}>
             <Project
               name={project.name}
@@ -65,6 +65,7 @@ const jsonLd = {
               image={project.image}
               url={project.url}
               category={project.category}
+              eager={idx < 2}
             />
           </div>
         ))
@@ -74,7 +75,7 @@ const jsonLd = {
 
   <Separator text="Demo interattive live" />
 
-  <section id="demo" class="relative z-20 max-w-4xl mx-auto my-12 px-6 sm:px-7 lg:px-0">
+  <section id="demo" class="relative z-20 max-w-5xl mx-auto my-12 px-6 sm:px-7 xl:px-0">
     <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
       Demo Live Pronte da Personalizzare
     </h2>
@@ -82,7 +83,7 @@ const jsonLd = {
       Motori già collaudati per ristoranti, boutique hotel, agenzie immobiliari, e-commerce e gestionali pronti per essere adattati al tuo brand.
     </p>
 
-    <div class="grid items-stretch w-full grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
+    <div class="grid items-stretch w-full grid-cols-1 gap-6 lg:gap-7 sm:grid-cols-2">
       {
         demos.map((demo) => (
           <Project
