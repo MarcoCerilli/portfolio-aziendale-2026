@@ -16,6 +16,7 @@ export const SITE = {
   whatsappNumber: "393804291043",
   email: "cerillimarco15@gmail.com",
   ogImage: "/assets/images/og-image.jpg",
+  assetVersion: "20261214-3",
   city: "Terracina",
   province: "LT",
   region: "Lazio",

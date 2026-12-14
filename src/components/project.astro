@@ -1,4 +1,6 @@
 ---
+import { SITE } from "../config/site";
+
 interface Props {
   name: string;
   description: string;
@@ -10,6 +12,8 @@ interface Props {
 
 const { name, description, url, image, category, eager = false } = Astro.props;
 const hasUrl = Boolean(url && url.trim().length > 0);
+const imgSrc =
+  image.startsWith("/") && !image.includes("?") ? `${image}?v=${SITE.assetVersion}` : image;
 ---
 
 {
@@ -31,7 +35,7 @@ const hasUrl = Boolean(url && url.trim().length > 0);
       >
         <span class="block w-full overflow-hidden rounded-xl border border-neutral-200/80 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900">
           <img
-            src={image}
+            src={imgSrc}
             alt={`Anteprima ${name}`}
             width="1280"
             height="720"
@@ -92,7 +96,7 @@ const hasUrl = Boolean(url && url.trim().length > 0);
     <div class="relative flex flex-col items-stretch h-full p-3 sm:p-3.5 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-950">
       <div class="block w-full overflow-hidden rounded-xl border border-neutral-200/80 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900">
         <img
-          src={image}
+          src={imgSrc}
           alt={`Anteprima ${name}`}
           width="1280"
           height="720"
