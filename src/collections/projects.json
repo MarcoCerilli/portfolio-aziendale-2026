@@ -8,6 +8,14 @@
 		"tags": ["Portale Immobiliare", "CRM Su Misura", "SEO Locale", "Next.js"]
 	},
 	{
+		"name": "Tornesi Immobiliare — CRM & Gestionale",
+		"description": "Piattaforma CRM proprietaria e area riservata per l'agenzia immobiliare: gestione annunci, anagrafica clienti, incrocio richieste, trattative e agenda appuntamenti in cloud.",
+		"image": "/assets/images/projects/tornesi-crm.webp",
+		"url": "https://www.tornesiimmobiliare.it/admin/login",
+		"category": "Sistemi & App Su Misura",
+		"tags": ["CRM Immobiliare", "Area Riservata", "Gestionale Cloud", "Next.js"]
+	},
+	{
 		"name": "Fides Servizi Online — Landing Page",
 		"description": "Landing page ad alta conversione con modulo di qualificazione, percorso guidato, FAQ e ottimizzazione SEO locale su Terracina, Latina e provincia.",
 		"image": "/assets/images/projects/fides.webp",
