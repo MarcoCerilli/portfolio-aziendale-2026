@@ -24,6 +24,14 @@
 		"tags": ["Astro", "Landing Page", "SEO Locale", "Terracina"]
 	},
 	{
+		"name": "Ristorante La Lanterna Terracina — Landing Page",
+		"description": "Landing page su misura progettata per campagne pubblicitarie di ristorante di mare a Terracina: focus visivo immediato sul menù e invito diretto alla prenotazione.",
+		"image": "/assets/images/projects/lalanterna.webp",
+		"url": "https://www.lalanternaterracina.it/",
+		"category": "Landing Page Custom",
+		"tags": ["Landing Page", "Campagna Ads", "Alta Conversione", "Terracina"]
+	},
+	{
 		"name": "Fides Servizi Online — Web App",
 		"description": "Web application dedicata alla gestione operativa dei servizi e delle pratiche online con area riservata, flussi guidati e interfaccia veloce da desktop e mobile.",
 		"image": "/assets/images/projects/fides-app.webp",
